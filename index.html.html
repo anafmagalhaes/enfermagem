@@ -1,0 +1,3598 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Enfermagem">
+<meta name="application-name" content="Enfermagem">
+<meta name="theme-color" content="#6B5344">
+<link id="atic" rel="apple-touch-icon" sizes="180x180">
+<link id="favic" rel="icon" type="image/png" sizes="512x512">
+<link id="mani" rel="manifest">
+<script>
+(()=>{
+  const makeIcon=(size)=>{
+    const c=document.createElement('canvas');
+    c.width=c.height=size;
+    const g=c.getContext('2d');
+    const s=size/24;
+
+    // Fundo marrom-café do site
+    g.fillStyle='#6B5344';
+    g.fillRect(0,0,size,size);
+
+    // Moldura interna sutil em creme
+    g.strokeStyle='rgba(239,229,216,0.22)';
+    g.lineWidth=size*0.025;
+    g.beginPath();
+    g.roundRect(size*0.08,size*0.08,size*0.84,size*0.84,size*0.2);
+    g.stroke();
+
+    // Desenho do estetoscópio em creme (#EFE5D8)
+    g.save();
+    g.translate(size*0.18,size*0.18);
+    g.scale(s*0.64,s*0.64);
+    g.strokeStyle='#EFE5D8';
+    g.lineWidth=2.3;
+    g.lineCap='round';
+    g.lineJoin='round';
+
+    // Hastes auriculares (tubo em U)
+    g.beginPath();
+    g.moveTo(4.8,2.3);
+    g.arc(4.8,2.3,0.3,0,Math.PI*2);
+    g.moveTo(5,2);
+    g.lineTo(4,2);
+    g.arc(4,4,2,Math.PI*1.5,Math.PI,true);
+    g.lineTo(2,9);
+    g.arc(8,9,6,Math.PI,0,true);
+    g.lineTo(14,4);
+    g.arc(12,4,2,0,Math.PI*1.5,true);
+    g.lineTo(11,2);
+    g.stroke();
+
+    // Tubo inferior até o diafragma
+    g.beginPath();
+    g.moveTo(8,15);
+    g.lineTo(8,16);
+    g.arc(14,16,6,Math.PI,0,true);
+    g.lineTo(20,12);
+    g.stroke();
+
+    // Diafragma do estetoscópio
+    g.beginPath();
+    g.arc(20,9.5,2.3,0,Math.PI*2);
+    g.stroke();
+    g.fillStyle='#EFE5D8';
+    g.beginPath();
+    g.arc(20,9.5,0.9,0,Math.PI*2);
+    g.fill();
+
+    g.restore();
+    return c.toDataURL('image/png');
+  };
+
+  const icon180=makeIcon(180);
+  const icon512=makeIcon(512);
+  document.getElementById('atic').href=icon180;
+  document.getElementById('favic').href=icon512;
+
+  // Manifesto PWA dinâmico para Android / Samsung Tablet
+  const manifest={
+    name:'Faculdade · Enfermagem',
+    short_name:'Enfermagem',
+    start_url:location.href.split('?')[0],
+    display:'standalone',
+    background_color:'#F5EFE6',
+    theme_color:'#6B5344',
+    icons:[
+      {src:icon180,sizes:'180x180',type:'image/png'},
+      {src:icon512,sizes:'512x512',type:'image/png',purpose:'any maskable'}
+    ]
+  };
+  const blob=new Blob([JSON.stringify(manifest)],{type:'application/manifest+json'});
+  document.getElementById('mani').href=URL.createObjectURL(blob);
+})();
+</script>
+<title>Faculdade · Enfermagem</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+if(window.pdfjsLib){
+  pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+}
+</script>
+<style>
+:root{
+  --bg:#F5EFE6;
+  --card:#FFFDF9;
+  --side:#EFE7DC;
+  --tx:#2B231D;
+  --tx2:#786A5E;
+  --bd:#E3D8C8;
+  --graf:#6B5344;
+  --sage:#E6D8C7;
+  --sage-tx:#523D30;
+
+  /* Paleta Pastel (Azul, Amarelo, Verde, Lilás, Rosa) */
+  --az:#2D6A8E; --laz:#DCEEF8;
+  --am:#8C6316; --lam:#FDF0C9;
+  --vd:#2E6E52; --lvd:#DCF2E6;
+  --rx:#63488C; --lrx:#ECE4FA;
+  --rs:#964362; --lrs:#FCE2EC;
+  --al:#B8474E; --lal:#FBE3E4;
+  --warn:#C98A2C;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{
+  background:var(--bg);
+  color:var(--tx);
+  font:15px 'Plus Jakarta Sans',system-ui,sans-serif;
+  overflow-x:hidden;
+}
+
+body.vp-mobile .shell{max-width:430px;margin:0 auto;box-shadow:0 0 40px rgba(43,35,29,.08);min-height:100vh}
+body.vp-tablet .shell{max-width:860px;margin:0 auto;box-shadow:0 0 40px rgba(43,35,29,.08);min-height:100vh}
+body.vp-desktop .shell{max-width:100%;min-height:100vh}
+body.vp-widget .sidebar,body.vp-widget .side-ov,body.vp-widget .topbar,body.vp-widget .fab-plus,body.vp-widget .rad-wrap,body.vp-widget .rad-bg{display:none!important}
+body.vp-widget .main-area{padding:16px!important}
+
+.shell{display:flex;min-height:100vh;background:var(--bg);position:relative;transition:max-width .25s ease}
+
+/* === MENU LATERAL === */
+.sidebar{
+  width:258px;
+  background:var(--side);
+  color:var(--tx);
+  border-right:1px solid var(--bd);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  padding:calc(20px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom));
+  flex:none;
+  z-index:30;
+  transition:transform .24s cubic-bezier(.22,1,.36,1), margin-left .24s cubic-bezier(.22,1,.36,1);
+}
+body.vp-desktop .sidebar.closed,
+body.vp-tablet .sidebar.closed{margin-left:-258px}
+body.vp-mobile .sidebar{
+  position:fixed;top:0;bottom:0;left:0;
+  transform:translateX(-100%);
+  box-shadow:12px 0 32px rgba(43,35,29,.14);
+}
+body.vp-mobile .sidebar.open{transform:translateX(0)}
+.side-ov{position:fixed;inset:0;background:rgba(43,35,29,.32);z-index:29;display:none}
+body.vp-mobile .side-ov.open{display:block}
+
+.brand-row{display:flex;align-items:center;justify-content:space-between;padding:4px 8px 18px}
+.brand{font-size:20px;font-weight:800;letter-spacing:-.04em;display:flex;align-items:center;gap:10px;color:var(--graf)}
+.brand-badge{width:30px;height:30px;border-radius:10px;background:var(--sage);color:var(--sage-tx);display:inline-flex;align-items:center;justify-content:center}
+.side-close{width:30px;height:30px;border-radius:50%;border:0;background:var(--bg);color:var(--tx2);font-size:15px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center}
+
+.nav-sec{font-size:10px;text-transform:uppercase;letter-spacing:.09em;color:var(--tx2);opacity:.75;font-weight:700;padding:12px 12px 6px}
+.nav-btn{
+  width:100%;display:flex;align-items:center;gap:12px;
+  border:0;background:none;color:var(--tx2);
+  font:600 13.5px 'Plus Jakarta Sans',sans-serif;
+  padding:10px 12px;border-radius:16px;cursor:pointer;text-align:left;
+  margin-bottom:3px;position:relative;transition:all .15s;
+}
+.nav-btn:hover{background:rgba(107,83,68,.08);color:var(--tx)}
+.nav-btn.on{background:var(--sage);color:var(--sage-tx);font-weight:800}
+.nav-ico{width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;flex:none;opacity:.85}
+.nav-btn.on .nav-ico{opacity:1}
+
+.sub-nav{padding-left:24px;margin-bottom:4px;display:flex;flex-direction:column;gap:2px}
+.sub-nav-btn{
+  width:100%;display:flex;align-items:center;justify-content:space-between;
+  border:0;background:none;color:var(--tx2);
+  font:600 12.5px 'Plus Jakarta Sans',sans-serif;
+  padding:7px 12px;border-radius:12px;cursor:pointer;text-align:left;transition:all .15s;
+}
+.sub-nav-btn:hover{background:rgba(107,83,68,.07);color:var(--tx)}
+.sub-nav-btn.on{background:var(--card);color:var(--graf);font-weight:800;box-shadow:0 2px 6px rgba(43,35,29,.04)}
+
+.side-foot{border-top:1px solid var(--bd);padding-top:12px}
+
+/* === ÁREA PRINCIPAL === */
+.main-area{
+  flex:1;min-width:0;
+  padding:calc(16px + env(safe-area-inset-top)) 24px calc(100px + env(safe-area-inset-bottom));
+  display:flex;flex-direction:column;
+}
+
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px;flex-wrap:wrap}
+.top-left{display:flex;align-items:center;gap:10px;flex:1;min-width:220px}
+.menu-open-btn{
+  width:40px;height:40px;border-radius:14px;border:1px solid var(--bd);background:var(--card);color:var(--tx);
+  font-size:18px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 2px 10px rgba(43,35,29,.03);flex:none;
+}
+.search-pill{
+  flex:1;max-width:440px;display:flex;align-items:center;gap:9px;
+  background:var(--card);border:1px solid var(--bd);border-radius:99px;padding:9px 15px;
+  box-shadow:0 2px 10px rgba(43,35,29,.02);
+}
+.search-pill input{border:0;background:none;outline:none;font:500 13px 'Plus Jakarta Sans',sans-serif;color:var(--tx);width:100%}
+
+.top-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.vp-sw{display:inline-flex;background:var(--card);border:1px solid var(--bd);padding:3px;border-radius:99px;box-shadow:0 2px 10px rgba(43,35,29,.02)}
+.vp-sw button{border:0;background:none;color:var(--tx2);font:700 11px 'Plus Jakarta Sans',sans-serif;padding:6px 10px;border-radius:99px;cursor:pointer;display:inline-flex;align-items:center}
+.vp-sw button.on{background:var(--graf);color:#FFF}
+
+.sem-pill{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--bd);padding:4px 8px;border-radius:99px;box-shadow:0 2px 10px rgba(43,35,29,.02);font-weight:800;font-size:12px}
+.sem-pill button{width:26px;height:26px;border-radius:50%;border:0;background:var(--bg);color:var(--tx);font-weight:800;cursor:pointer}
+
+.ico-pill{border:0;background:var(--card);color:var(--tx);font:700 11px 'Plus Jakarta Sans',sans-serif;padding:8px 13px;border-radius:99px;cursor:pointer;box-shadow:0 2px 10px rgba(43,35,29,.03);display:inline-flex;align-items:center;gap:6px}
+
+.dash-split{display:grid;grid-template-columns:1fr;gap:20px;align-items:start}
+body.vp-desktop .dash-split{grid-template-columns:1.58fr 1fr}
+
+.cards-3col{display:grid;grid-template-columns:1fr;gap:14px}
+body.vp-tablet .cards-3col{grid-template-columns:1fr 1fr}
+body.vp-desktop .cards-3col{grid-template-columns:1fr 1fr 1fr}
+
+h1,h2,h3,.num{font-weight:800;letter-spacing:-.035em;margin:0}
+h1{font-size:27px}
+h2{font-size:18px;margin:20px 0 10px}
+small{display:block;font-size:12px;color:var(--tx2);font-weight:500}
+.cap{text-transform:uppercase;letter-spacing:.08em;font-size:10px;font-weight:700;color:var(--tx2)}
+.mut{color:var(--tx2);opacity:.75}
+
+.pastel-card{border-radius:24px;padding:18px;transition:transform .15s;border:1px solid rgba(43,35,29,.06)}
+.pastel-card.click{cursor:pointer}
+.pastel-card.click:active{transform:scale(.98)}
+.pastel-card.az{background:var(--laz)}
+.pastel-card.am{background:var(--lam)}
+.pastel-card.vd{background:var(--lvd)}
+.pastel-card.rx{background:var(--lrx)}
+.pastel-card.rs{background:var(--lrs)}
+.pastel-card.al{background:var(--lal)}
+.pastel-card .cap{color:var(--tx);opacity:.65}
+
+.card{background:var(--card);border:1px solid var(--bd);border-radius:24px;padding:18px;margin-bottom:14px;box-shadow:0 2px 14px rgba(43,35,29,.025)}
+.sp{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.num{font-size:24px}
+.bar{height:8px;background:rgba(43,35,29,.08);border-radius:99px;overflow:hidden;margin:10px 0 6px}
+.bar i{display:block;height:100%;border-radius:99px;transition:width .25s}
+
+.chips-scroll{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px}
+.chip-f{border:1px solid var(--bd);background:var(--card);color:var(--tx2);font:700 12px 'Plus Jakarta Sans',sans-serif;padding:8px 14px;border-radius:99px;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.chip-f.on{background:var(--graf);color:#FFF;border-color:var(--graf)}
+
+.tag{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:99px;font-size:10.5px;font-weight:700;letter-spacing:.02em;margin-right:4px;margin-top:4px}
+.tag.az{background:var(--laz);color:var(--az)}
+.tag.am{background:var(--lam);color:var(--am)}
+.tag.vd{background:var(--lvd);color:var(--vd)}
+.tag.rx{background:var(--lrx);color:var(--rx)}
+.tag.rs{background:var(--lrs);color:var(--rs)}
+.tag.al{background:var(--lal);color:var(--al)}
+.tag.dk{background:var(--graf);color:#FFF}
+
+.mat-ico-badge{
+  width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+  background:rgba(255,253,249,.9);font-size:16px;flex:none;box-shadow:0 2px 6px rgba(43,35,29,.06);
+}
+.mat-ico-inline{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;font-size:15px}
+
+.list-box{background:var(--card);border:1px solid var(--bd);border-radius:24px;padding:4px 18px;margin-top:8px;box-shadow:0 2px 14px rgba(43,35,29,.025)}
+.list-box ul{list-style:none;margin:0;padding:0}
+.list-box li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--bd);cursor:pointer}
+.list-box li:last-child{border-bottom:0}
+.list-box li b{font-weight:700;display:block;font-size:14px;color:var(--tx)}
+
+.chk-box{width:24px;height:24px;border-radius:50%;border:2px solid #C8BBAE;background:#FFFDF9;display:flex;align-items:center;justify-content:center;flex:none;cursor:pointer;font-weight:800;font-size:12px;color:#FFF}
+.chk-box.on{background:var(--graf);border-color:var(--graf)}
+.chk-sub{width:19px;height:19px;border-radius:50%;border:2px solid var(--al);background:#FFFDF9;display:flex;align-items:center;justify-content:center;flex:none;cursor:pointer;font-weight:800;font-size:10px;color:#FFF}
+.chk-sub.on{background:var(--al);border-color:var(--al)}
+
+.ghost{padding:9px 14px;border:1px solid var(--bd);border-radius:99px;background:var(--card);color:var(--tx);font:inherit;font-weight:700;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+
+/* Clima + Card Unificado Música & Frase */
+.weather-card{
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px;
+  background:var(--card);border:1px solid var(--bd);padding:10px 15px;border-radius:20px;
+  box-shadow:0 2px 12px rgba(43,35,29,.025);font-size:12.5px;font-weight:600;color:var(--tx);margin-top:10px;
+}
+.weather-main{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.weather-sep{opacity:.3;font-weight:400}
+
+.music-card{
+  width:100%;margin-top:10px;
+  background:linear-gradient(135deg,#3C2D23 0%,#5A4436 100%);
+  color:#FAF5EE;padding:15px 18px;border-radius:22px;
+  box-shadow:0 6px 18px rgba(60,45,35,.16);position:relative;overflow:hidden;
+}
+.music-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.music-quote{
+  margin-top:12px;padding-top:10px;
+  border-top:1px solid rgba(255,255,255,.14);
+  text-align:center;font-size:13px;font-weight:700;font-style:italic;
+  color:#EFE5D8;letter-spacing:-.01em;
+}
+.vinyl-disc{
+  width:46px;height:46px;border-radius:50%;flex:none;
+  background:radial-gradient(circle at center,#E6D8C7 0 6px,#2B211B 7px 14px,#46352A 15px 16px,#1F1713 17px 23px);
+  border:2px solid rgba(255,255,255,.18);
+  display:flex;align-items:center;justify-content:center;
+  animation:spinSlow 14s linear infinite;
+}
+@keyframes spinSlow{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.music-bar{height:4px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden;margin-top:7px}
+.music-bar i{display:block;width:62%;height:100%;background:#E6D8C7;border-radius:99px}
+.music-btn{
+  border:0;background:rgba(255,255,255,.14);color:#FAF5EE;
+  width:30px;height:30px;border-radius:50%;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;text-decoration:none;
+}
+.music-btn:hover{background:rgba(255,255,255,.26)}
+
+/* Sub-lembrete em vermelho pastel */
+.sub-lemb-list{display:flex;flex-direction:column;gap:5px;margin-top:8px}
+.sub-lemb{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--lal);color:var(--al);padding:6px 12px;border-radius:14px;
+  font-size:11.5px;font-weight:700;border:1px solid rgba(184,71,78,.16);
+}
+
+/* Subtítulo de agrupamento por Matéria */
+.mat-group-hd{
+  display:flex;align-items:center;gap:8px;
+  font-size:15px;font-weight:800;color:var(--graf);
+  margin:18px 0 6px;padding:4px 6px;
+}
+
+/* Mini-calendário mensal + timeline direita */
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;margin:10px 0 14px}
+.cal-hd{font-size:10px;font-weight:700;color:var(--tx2);padding-bottom:4px}
+.cal-day{height:32px;width:32px;margin:0 auto;border-radius:50%;border:0;background:none;font:600 12px 'Plus Jakarta Sans',sans-serif;color:var(--tx);cursor:pointer;position:relative;display:flex;align-items:center;justify-content:center}
+.cal-day.tod{background:var(--sage);color:var(--sage-tx);font-weight:800}
+.cal-day.on{background:var(--graf);color:#FFF;font-weight:800}
+.cal-day.has::after{content:'';position:absolute;bottom:3px;width:4px;height:4px;border-radius:50%;background:var(--al)}
+
+.tl-item{display:flex;gap:10px;align-items:stretch;margin-bottom:10px;cursor:pointer}
+.tl-time{width:46px;font-size:11px;font-weight:700;color:var(--tx2);padding-top:10px;flex:none}
+.tl-card{flex:1;border-radius:18px;padding:11px 14px;border:1px solid rgba(43,35,29,.05)}
+
+/* Grade horária semanal */
+.week-tabs{display:flex;gap:6px;margin:8px 0 12px}
+.week-tabs button{flex:1;padding:9px 4px;border:1px solid var(--bd);border-radius:99px;background:var(--card);color:var(--tx2);font:700 12px 'Plus Jakarta Sans',sans-serif;cursor:pointer}
+.week-tabs button.on{background:var(--graf);color:#FFF;border-color:var(--graf)}
+.grade-table{display:none}
+body.vp-tablet .grade-table,body.vp-desktop .grade-table{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px}
+body.vp-tablet .grade-mobile,body.vp-desktop .grade-mobile{display:none}
+.day-col{background:var(--card);border:1px solid var(--bd);border-radius:22px;padding:10px;min-height:150px;box-shadow:0 2px 10px rgba(43,35,29,.02)}
+.day-col h4{margin:0 0 8px;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--tx2);text-align:center}
+.slot-card{border-radius:16px;padding:9px;margin-bottom:7px;font-size:11.5px;cursor:pointer;border:1px solid rgba(43,35,29,.05)}
+.slot-card b{display:flex;align-items:center;gap:5px;font-size:12px;margin-top:3px}
+
+/* Botão flutuante (+) e menu radial */
+.fab-plus{
+  position:fixed;right:22px;bottom:calc(22px + env(safe-area-inset-bottom));
+  width:54px;height:54px;border-radius:50%;border:0;background:var(--graf);color:#FFF;
+  font-size:28px;font-weight:500;cursor:pointer;z-index:25;
+  box-shadow:0 10px 26px rgba(107,83,68,.32);
+  display:flex;align-items:center;justify-content:center;
+  transition:transform .22s cubic-bezier(.34,1.56,.64,1),background .2s;
+}
+.fab-plus.open{transform:rotate(45deg);background:var(--al)}
+
+.rad-bg{position:fixed;inset:0;background:rgba(43,35,29,.32);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);z-index:23;opacity:0;pointer-events:none;transition:opacity .2s}
+.rad-bg.open{opacity:1;pointer-events:auto}
+.rad-wrap{position:fixed;right:49px;bottom:calc(49px + env(safe-area-inset-bottom));width:0;height:0;z-index:26;pointer-events:none}
+.rad-item{position:absolute;left:0;top:0;transform:translate(-50%,-50%) scale(.3);opacity:0;display:flex;align-items:center;gap:8px;border:0;background:none;cursor:pointer;padding:0;transition:transform .26s cubic-bezier(.34,1.56,.64,1),opacity .18s;pointer-events:none}
+.rad-bg.open~.rad-wrap .rad-item{opacity:1;pointer-events:auto}
+.rad-ico{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(43,35,29,.15);border:2.5px solid #FFFDF9;color:var(--tx);flex:none}
+.rad-lbl{background:var(--graf);color:#FFF;font:700 11px 'Plus Jakarta Sans',sans-serif;padding:6px 12px;border-radius:99px;white-space:nowrap}
+
+/* === CAMPOS DE SELEÇÃO E INPUTS === */
+.pill-sel, .fs-sel{
+  appearance:none;-webkit-appearance:none;
+  background-color:var(--bg);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236B5344' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right 12px center;
+  border:1px solid var(--bd);
+  border-radius:99px;
+  padding:8px 34px 8px 14px;
+  font:700 13px 'Plus Jakarta Sans',sans-serif;
+  color:var(--tx);
+  cursor:pointer;
+  outline:none;
+  max-width:65%;
+  text-overflow:ellipsis;
+  transition:border-color .15s,background-color .15s;
+}
+.pill-sel:focus, .fs-sel:focus{border-color:var(--graf);background-color:#FFFDF9}
+
+.pill-inp{
+  background:var(--bg);
+  border:1px solid var(--bd);
+  border-radius:99px;
+  padding:8px 14px;
+  font:600 13px 'Plus Jakarta Sans',sans-serif;
+  color:var(--tx);
+  outline:none;
+}
+.pill-inp:focus{border-color:var(--graf);background:#FFFDF9}
+
+/* Seletor visual de emojis da matéria */
+.ico-picker{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;flex:1;align-items:center}
+.ico-opt{
+  width:36px;height:36px;border-radius:50%;border:1.5px solid var(--bd);
+  background:var(--bg);font-size:17px;display:inline-flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:all .15s;
+}
+.ico-opt:hover{border-color:var(--graf);transform:scale(1.06)}
+.ico-opt.on{background:var(--sage);border-color:var(--graf);transform:scale(1.08)}
+.emoji-custom-inp{
+  width:52px;height:36px;border-radius:99px;border:1.5px dashed var(--graf);
+  background:#FFFDF9;text-align:center;font-size:17px;outline:none;
+}
+
+/* Abas internas */
+.drawer-tabs{display:flex;gap:6px;margin:12px 0;border-bottom:1px solid var(--bd);padding-bottom:10px;overflow-x:auto}
+.d-tab{border:0;background:var(--bg);color:var(--tx2);font:700 12px 'Plus Jakarta Sans',sans-serif;padding:8px 14px;border-radius:99px;cursor:pointer;white-space:nowrap}
+.d-tab.on{background:var(--graf);color:#FFF}
+
+/* Editor simples estilo Docs para anotações de Liga */
+.docs-editor{
+  min-height:140px;background:#FFFDF9;border:1px solid var(--bd);border-radius:16px;
+  padding:12px 16px;font:13.5px/1.6 'Plus Jakarta Sans',sans-serif;color:var(--tx);outline:none;
+}
+.docs-editor ul{list-style:disc;padding-left:22px;margin:6px 0}
+.docs-editor li{display:list-item;padding:2px 0;border:0;cursor:text}
+.docs-toolbar{display:flex;gap:6px;margin-bottom:8px}
+.docs-btn{border:1px solid var(--bd);background:var(--bg);border-radius:8px;padding:5px 11px;font:700 12px inherit;cursor:pointer;color:var(--tx)}
+.docs-btn:hover{background:var(--sage)}
+
+.nota-render ul{list-style:disc;padding-left:22px;margin:8px 0}
+.nota-render li{display:list-item;padding:3px 0;border:0;cursor:default}
+
+/* Tela cheia de cadastro/edição */
+.fs-ov{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;background:var(--th-l,#ECE4FA);animation:slideUp .24s cubic-bezier(.22,1,.36,1)}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.fs-top{padding:calc(14px + env(safe-area-inset-top)) 20px 20px;color:var(--tx);max-width:680px;width:100%;margin:0 auto}
+.fs-bar{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.fs-cancel{background:rgba(255,253,249,.9);border:0;color:var(--tx);font:700 13px 'Plus Jakarta Sans',sans-serif;padding:9px 16px;border-radius:99px;cursor:pointer}
+.fs-pill{background:var(--graf);color:#FFF;border:0;font:700 13px 'Plus Jakarta Sans',sans-serif;padding:9px 16px;border-radius:99px}
+.fs-title-inp{background:none;border:0;color:var(--tx);font:800 24px 'Plus Jakarta Sans',sans-serif;letter-spacing:-.03em;width:100%;outline:none;margin-top:16px}
+.fs-title-inp::placeholder{color:var(--tx);opacity:.35}
+
+.fs-sheet{flex:1;background:var(--card);border-radius:30px 30px 0 0;padding:12px 20px calc(110px + env(safe-area-inset-bottom));overflow-y:auto;box-shadow:0 -4px 24px rgba(43,35,29,.05);max-width:680px;width:100%;margin:0 auto}
+.fs-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--bd);min-height:54px}
+.fs-row:last-child{border-bottom:0}
+.fs-lbl{font-size:12.5px;font-weight:700;color:var(--tx2);min-width:115px}
+.fs-inp{
+  background:var(--bg);border:1px solid var(--bd);border-radius:99px;
+  padding:8px 14px;font:600 13.5px 'Plus Jakarta Sans',sans-serif;color:var(--tx);
+  outline:none;text-align:right;max-width:65%;
+}
+.fs-inp:focus{border-color:var(--graf);background:#FFFDF9}
+.fs-foot{position:fixed;left:50%;transform:translateX(-50%);width:100%;max-width:680px;bottom:0;padding:12px 20px calc(18px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--card) 78%,rgba(255,253,249,0));z-index:41;display:flex;gap:10px}
+.fs-save{flex:1;border:0;background:var(--graf);color:#FFF;font:800 15px 'Plus Jakarta Sans',sans-serif;padding:15px;border-radius:99px;cursor:pointer;box-shadow:0 8px 20px rgba(107,83,68,.25)}
+.fs-del{border:0;background:var(--lal);color:var(--al);font:800 14px 'Plus Jakarta Sans',sans-serif;padding:15px 18px;border-radius:99px;cursor:pointer}
+
+.mini-box{background:var(--bg);border:1px solid var(--bd);border-radius:20px;padding:12px;margin:8px 0}
+.ov{position:fixed;inset:0;background:rgba(43,35,29,.36);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);display:flex;align-items:flex-end;justify-content:center;z-index:35}
+.sh{background:var(--card);width:100%;max-width:740px;max-height:90%;overflow:auto;border-radius:30px 30px 0 0;padding:22px 20px calc(30px + env(safe-area-inset-bottom));animation:slideUp .22s cubic-bezier(.22,1,.36,1)}
+.sh-close{border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:700 12px 'Plus Jakarta Sans',sans-serif;padding:8px 14px;border-radius:99px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div class="shell">
+  <div id="sideOv" class="side-ov" onclick="toggleSide(false)"></div>
+
+  <aside id="sidebar" class="sidebar">
+    <div>
+      <div class="brand-row">
+        <div class="brand">
+          <span class="brand-badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg>
+          </span>
+          enfermagem
+        </div>
+        <button class="side-close" onclick="toggleSide(false)" title="Fechar menu">‹</button>
+      </div>
+
+      <div class="nav-sec">Geral</div>
+      <button class="nav-btn on" data-t="h" onclick="go('h')">
+        <span class="nav-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg></span>
+        Dashboard
+      </button>
+      <button class="nav-btn" data-t="m" onclick="go('m')">
+        <span class="nav-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></span>
+        Matérias & Ligas
+      </button>
+      <button class="nav-btn" data-t="a" onclick="go('a')">
+        <span class="nav-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+        Provas & Trabalhos
+      </button>
+      <button class="nav-btn" data-t="f" onclick="go('f')">
+        <span class="nav-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M9.5 13.5l5 5M14.5 13.5l-5 5"/></svg></span>
+        Controle de Faltas
+      </button>
+      <button class="nav-btn" data-t="r" onclick="go('r')">
+        <span class="nav-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
+        Resumos Docs
+      </button>
+
+      <!-- PÁGINA SEMESTRES COM SUBPÁGINAS -->
+      <button class="nav-btn" data-t="s" onclick="toggleSemMenu()">
+        <span class="nav-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
+        <span style="flex:1">Semestres</span>
+        <span id="semMenuArrow" style="font-size:11px;opacity:.7">▾</span>
+      </button>
+      <div id="semSubNav" class="sub-nav"></div>
+
+      <div class="nav-sec">Ferramentas</div>
+      <button class="nav-btn" onclick="openSyncModal()">
+        <span class="nav-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></span>
+        Classroom (.ics)
+      </button>
+      <button class="nav-btn" onclick="openWidgetPreview()">
+        <span class="nav-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg></span>
+        Widgets & Tela Inicial
+      </button>
+      <button class="nav-btn" onclick="novoSemestre()">
+        <span class="nav-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+        Novo Semestre
+      </button>
+      <button class="nav-btn" id="btnImportHist" onclick="importarHistorico2026(true)">
+        <span class="nav-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
+        Importar 2026.1 / .2
+      </button>
+    </div>
+
+    <div>
+      <div class="side-foot">
+        <button class="nav-btn" onclick="setup()">
+        <span class="nav-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+        Conexão Supabase
+      </button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main-area">
+    <div id="app" class="mut" style="padding-top:40px;text-align:center">Carregando…</div>
+  </main>
+</div>
+
+<div id="radBg" class="rad-bg" onclick="toggleRad(false)"></div>
+<div id="radWrap" class="rad-wrap"></div>
+<button id="plusBtn" class="fab-plus" onclick="toggleRad()">+</button>
+
+<script>
+const $=s=>document.querySelector(s),p=n=>String(n).padStart(2,'0');
+const today=()=>{const t=new Date();return t.getFullYear()+'-'+p(t.getMonth()+1)+'-'+p(t.getDate())};
+const er=e=>alert('Erro: '+(e.message||e));
+const DIAS=['Dom','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+const MESES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const CORES_MAT=[
+  {id:'az',bg:'#DCEEF8',tx:'#2D6A8E',nome:'Azul Pastel'},
+  {id:'am',bg:'#FDF0C9',tx:'#8C6316',nome:'Amarelo Pastel'},
+  {id:'vd',bg:'#DCF2E6',tx:'#2E6E52',nome:'Verde Pastel'},
+  {id:'rx',bg:'#ECE4FA',tx:'#63488C',nome:'Lilás Pastel'},
+  {id:'rs',bg:'#FCE2EC',tx:'#964362',nome:'Rosa Pastel'}
+];
+const CATS_MAT=['Obrigatória','Eletiva (Bloco 1)','Eletiva (Bloco 2 - Enf.)','Extensão','Liga','IC','Estágio'];
+const TIPOS_AV=['Prova','Estudo Dirigido','Trabalho em grupo','Prática','Apresentação'];
+const EMOJI_PRESETS=['🩺','🫀','🧠','🧬','💊','💉','🔬','🩹','🩻','🫁','👶🏻','🏥','📚','🦠','🧪','🩸','🦴','🚑','💄','❤️‍🩹','🪱','🧑‍🧑‍🧒‍🧒','📋','📑','📄','🥼','👩🏻‍⚕️','⚛︎','📊','🫄'];
+
+let D=null,tab='h',semId='2027-1',histSemId='2026-2',radOpen=false,diaSel=(new Date().getDay()||1);
+let filtroMatCat='Todas',filtroAvMat='Todas',filtroAvTipo='Todos',filtroResMat='Todas',buscaTxt='';
+let lembTab='ativos',semMenuOpen=true;
+let vpMode=localStorage.vpMode||'auto';
+let sideOpen=window.innerWidth>=1024;
+let calMes=new Date().getMonth(),calAno=new Date().getFullYear(),calDiaSel=today();
+let climaBG=null;
+
+const getMatEmoji=m=>m?.regras_nota?.icone||'🩺';
+const matById=id=>D.materias.find(m=>m.id==id);
+const matLabel=m=>m?(m.codigo?`${m.codigo} · ${m.nome}`:m.nome):'';
+const matLabelHTML=m=>m?`<span class="mat-ico-inline">${getMatEmoji(m)}</span> <span>${matLabel(m)}</span>`:'';
+const corObj=corId=>CORES_MAT.find(c=>c.id===corId)||CORES_MAT[3];
+
+function inferCorMat(codigo,categoria,fallback='rx'){
+  const cod=(codigo||'').trim().toUpperCase();
+  if(categoria==='Liga')return 'rx';
+  if(categoria==='Extensão')return 'am';
+  if(cod.startsWith('EN'))return 'rs';
+  if(cod.startsWith('MD') || cod.startsWith('ME'))return 'az';
+  if(cod.startsWith('B'))return 'vd';
+  return fallback||'rx';
+}
+
+function getMatsDoSemestre(targetSemId){
+  return D.materias.filter(m=>{
+    if(m.semestre_id===targetSemId)return true;
+    if(['Liga','IC','Extensão'].includes(m.categoria) && m.regras_nota?.continua){
+      if(m.semestre_id > targetSemId)return false;
+      if(m.regras_nota?.encerrada_em && targetSemId > m.regras_nota.encerrada_em)return false;
+      return true;
+    }
+    return false;
+  });
+}
+
+/* === MÚSICA + FRASE DO DASHBOARD === */
+function getMusicCfg(){
+  try{
+    const saved=JSON.parse(localStorage.musicCard||'null');
+    if(saved && saved.title){
+      return{
+        title:saved.title,
+        artist:saved.artist||"Harry Styles",
+        url:saved.url||`https://open.spotify.com/search/${encodeURIComponent(saved.title+' '+(saved.artist||''))}`,
+        quote:saved.quote||"It's all waiting there for you."
+      };
+    }
+  }catch(e){}
+  return{
+    title:"Carla's Song",
+    artist:"Harry Styles",
+    url:"https://open.spotify.com/search/Carla's%20Song%20Harry%20Styles",
+    quote:"It's all waiting there for you."
+  };
+}
+function editMusicCard(){
+  const cur=getMusicCfg();
+  const ov=document.createElement('div');ov.className='ov';ov.onclick=e=>{if(e.target===ov)ov.remove()};
+  ov.innerHTML=`
+    <div class="sh">
+      <div class="sp">
+        <div><small class="cap">Dashboard · Trilha Sonora & Motivação</small><h2 style="margin:2px 0 0">Editar Música e Frase</h2></div>
+        <button class="sh-close" onclick="this.closest('.ov').remove()">Fechar</button>
+      </div>
+      <div class="mini-box" style="margin-top:12px">
+        <div class="fs-row"><span class="fs-lbl">Nome da música</span><input id="muTit" class="fs-inp" value="${cur.title}" placeholder="Ex: Carla's Song"></div>
+        <div class="fs-row"><span class="fs-lbl">Artista</span><input id="muArt" class="fs-inp" value="${cur.artist}" placeholder="Ex: Harry Styles"></div>
+        <div class="fs-row"><span class="fs-lbl">Link do Spotify</span><input id="muUrl" class="fs-inp" type="url" value="${cur.url||''}" placeholder="https://open.spotify.com/track/..."></div>
+        <div class="fs-row"><span class="fs-lbl">Frase do card</span><input id="muQuote" class="fs-inp" value="${cur.quote.replace(/"/g,'&quot;')}" placeholder="Ex: It's all waiting there for you."></div>
+      </div>
+      <button class="fs-save" style="width:100%;margin-top:10px" id="muSave">Salvar Alterações</button>
+    </div>`;
+  document.body.append(ov);
+  ov.querySelector('#muSave').onclick=()=>{
+    const title=ov.querySelector('#muTit').value.trim()||"Carla's Song";
+    const artist=ov.querySelector('#muArt').value.trim()||"Harry Styles";
+    const url=ov.querySelector('#muUrl').value.trim()||`https://open.spotify.com/search/${encodeURIComponent(title+' '+artist)}`;
+    const quote=ov.querySelector('#muQuote').value.trim()||"It's all waiting there for you.";
+    localStorage.musicCard=JSON.stringify({title,artist,url,quote});
+    ov.remove();render();
+  };
+}
+
+async function fetchClima(){
+  try{
+    const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=-22.8184&longitude=-47.0647&current=temperature_2m,wind_speed_10m,precipitation,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max&timezone=America%2FSao_Paulo');
+    const j=await r.json();
+    climaBG={
+      temp:Math.round(j.current.temperature_2m),
+      vento:Math.round(j.current.wind_speed_10m),
+      hoje:{
+        min:Math.round(j.daily.temperature_2m_min[0]),
+        max:Math.round(j.daily.temperature_2m_max[0]),
+        vento:Math.round(j.daily.wind_speed_10m_max[0]||j.current.wind_speed_10m),
+        chuva:j.daily.precipitation_probability_max[0]||0
+      },
+      amanha:{
+        min:Math.round(j.daily.temperature_2m_min[1]),
+        max:Math.round(j.daily.temperature_2m_max[1]),
+        vento:Math.round(j.daily.wind_speed_10m_max[1]||0),
+        chuva:j.daily.precipitation_probability_max[1]||0
+      }
+    };
+    if(D)render();
+  }catch(e){}
+}
+
+function buildClimaHTML(){
+  const mu=getMusicCfg();
+  const musicHTML=`
+    <div class="music-card">
+      <div class="music-top">
+        <div style="display:flex;align-items:center;gap:12px;min-width:0;flex:1">
+          <div class="vinyl-disc"></div>
+          <div style="min-width:0;flex:1">
+            <span style="font-size:9.5px;text-transform:uppercase;letter-spacing:.08em;opacity:.75;font-weight:700">Spotify</span>
+            <b style="font-size:14.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#FFF">${mu.title}</b>
+            <small style="color:#E6D8C7;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${mu.artist}</small>
+            <div class="music-bar"><i></i></div>
+          </div>
+        </div>
+        <div style="display:flex;gap:6px;flex:none">
+          ${mu.url?`<a href="${mu.url}" target="_blank" class="music-btn" title="Abrir no Spotify">↗</a>`:''}
+          <button class="music-btn" onclick="editMusicCard()" title="Editar música e frase">✎</button>
+        </div>
+      </div>
+      <div class="music-quote">"${mu.quote}"</div>
+    </div>`;
+
+  let climaRow='';
+  if(!climaBG){
+    climaRow=`<div class="weather-card">📍 Barão Geraldo, Campinas · Carregando clima…</div>`;
+  }else{
+    const hora=new Date().getHours();
+    const isNoite=hora>=20;
+    const alvo=isNoite?climaBG.amanha:climaBG.hoje;
+    const amp=alvo.max-alvo.min;
+    const tags=[];
+    if(alvo.min<=18 || amp>=10)tags.push(`<span class="tag az">${amp>=10?'🧥 Levar casaco (tarde bem quente)':'🧥 Levar casaco'}</span>`);
+    if(alvo.chuva>=40)tags.push(`<span class="tag rx">☔ Levar guarda-chuva</span>`);
+    if(alvo.max>=28)tags.push(`<span class="tag am">☀️ Dia quente</span>`);
+
+    climaRow=`
+      <div class="weather-card">
+        <div class="weather-main">
+          <span>📍 <b>Barão Geraldo</b></span>
+          <span class="weather-sep">|</span>
+          ${isNoite
+            ? `<span>🌙 Amanhã: <b>${alvo.min}° / ${alvo.max}°</b></span>
+               <span class="weather-sep">|</span>
+               <span>💨 Vento máx.: <b>${alvo.vento} km/h</b></span>
+               <span class="weather-sep">|</span>
+               <span>🌧️ Chuva: <b>${alvo.chuva}%</b></span>`
+            : `<span>Agora: <b>${climaBG.temp}°C</b> (vento ${climaBG.vento} km/h)</span>
+               <span class="weather-sep">|</span>
+               <span>Hoje: <b>${alvo.min}° / ${alvo.max}°</b> · 🌧️ ${alvo.chuva}%</span>`
+          }
+        </div>
+        ${tags.length?`<div style="display:flex;flex-wrap:wrap;gap:4px">${tags.join('')}</div>`:''}
+      </div>`;
+  }
+
+  return`
+    ${climaRow}
+    ${musicHTML}`;
+}
+
+function syncSidebarDOM(){
+  const sb=$('#sidebar'),ov=$('#sideOv');
+  if(!sb)return;
+  if(document.body.classList.contains('vp-mobile')){
+    sb.classList.remove('closed');
+    sb.classList.toggle('open',sideOpen);
+    ov.classList.toggle('open',sideOpen);
+  }else{
+    sb.classList.remove('open');
+    ov.classList.remove('open');
+    sb.classList.toggle('closed',!sideOpen);
+  }
+}
+function toggleSide(force){
+  sideOpen=force!==undefined?force:!sideOpen;
+  syncSidebarDOM();
+}
+function toggleSemMenu(){
+  semMenuOpen=!semMenuOpen;
+  renderSubSemestres();
+}
+
+function renderSubSemestres(){
+  const box=$('#semSubNav'),arr=$('#semMenuArrow');
+  if(!box||!D)return;
+  if(arr)arr.textContent=semMenuOpen?'▾':'▸';
+  if(!semMenuOpen){box.innerHTML='';return;}
+  const semsOrdenados=[...D.semestres].sort((a,b)=>a.id.localeCompare(b.id));
+  box.innerHTML=semsOrdenados.map(s=>`
+    <button class="sub-nav-btn ${tab==='s' && histSemId===s.id?'on':''}" onclick="openSemestreSub('${s.id}')">
+      <span>${s.nome}</span>
+      <span style="font-size:10px;opacity:.65">${s.id==='2027-1'?'Atual':'Hist.'}</span>
+    </button>
+  `).join('');
+}
+
+function openSemestreSub(id){
+  histSemId=id;
+  tab='s';
+  if(document.body.classList.contains('vp-mobile'))toggleSide(false);
+  render();scrollTo(0,0);
+}
+
+function applyViewport(){
+  document.body.classList.remove('vp-mobile','vp-tablet','vp-desktop','vp-widget');
+  if(new URLSearchParams(location.search).get('widget')==='1'){document.body.classList.add('vp-widget');return;}
+  if(vpMode==='mobile')document.body.classList.add('vp-mobile');
+  else if(vpMode==='tablet')document.body.classList.add('vp-tablet');
+  else if(vpMode==='desktop')document.body.classList.add('vp-desktop');
+  else{
+    const w=window.innerWidth;
+    if(w>=1024)document.body.classList.add('vp-desktop');
+    else if(w>=680)document.body.classList.add('vp-tablet');
+    else document.body.classList.add('vp-mobile');
+  }
+  syncSidebarDOM();
+}
+window.addEventListener('resize',()=>{if(vpMode==='auto')applyViewport()});
+function setViewport(m){
+  vpMode=m;localStorage.vpMode=m;
+  sideOpen=(m==='desktop');
+  applyViewport();render();
+}
+
+const RAD_ITEMS=[
+  {id:'avaliacao',lbl:'Prova / Trabalho',bg:'#FDF0C9',ico:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',y:-64},
+  {id:'resumo',lbl:'Resumo Docs',bg:'#ECE4FA',ico:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>',y:-122},
+  {id:'lembrete',lbl:'Novo Lembrete',bg:'#DCF2E6',ico:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>',y:-180},
+  {id:'falta',lbl:'Registrar Falta',bg:'#FBE3E4',ico:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>',y:-238},
+  {id:'materia',lbl:'Nova Matéria / Liga',bg:'#DCEEF8',ico:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>',y:-296}
+];
+
+function initRadial(){
+  $('#radWrap').innerHTML=RAD_ITEMS.map(it=>`
+    <button class="rad-item" onclick="openLauncher('${it.id}')">
+      <span class="rad-lbl">${it.lbl}</span>
+      <div class="rad-ico" style="background:${it.bg}">${it.ico}</div>
+    </button>
+  `).join('');
+}
+
+function toggleRad(force){
+  if(!D)return;
+  radOpen=force!==undefined?force:!radOpen;
+  $('#radBg').classList.toggle('open',radOpen);
+  $('#plusBtn').classList.toggle('open',radOpen);
+  document.querySelectorAll('.rad-item').forEach((el,i)=>{
+    const it=RAD_ITEMS[i];
+    el.style.transform=radOpen?`translate(-100%, calc(-50% + ${it.y}px)) scale(1)`:'translate(-50%,-50%) scale(.3)';
+  });
+}
+
+async function rpc(fn,b){
+  const c=JSON.parse(localStorage.c||'{}');
+  const r=await fetch(c.u+'/rest/v1/rpc/'+fn,{
+    method:'POST',
+    headers:{apikey:c.k,Authorization:'Bearer '+c.k,'Content-Type':'application/json'},
+    body:JSON.stringify({chave:c.s,...b})
+  });
+  const t=await r.text(),j=t?JSON.parse(t):null;
+  if(!r.ok)throw new Error(j&&j.message||r.status);
+  return j;
+}
+
+async function autoCheckProvasPassadas(){
+  if(!D||!D.avaliacoes)return;
+  const hojeStr=today();
+  const vencidas=D.avaliacoes.filter(a=>!a.concluido && a.data_entrega && a.data_entrega < hojeStr);
+  if(!vencidas.length)return;
+  for(const a of vencidas){
+    a.concluido=true;
+    try{await rpc('fac_exec',{tabela:'fac_avaliacoes',acao:'update',dados:{concluido:true},alvo:String(a.id)});}catch(e){}
+  }
+}
+
+async function syncCoresPadrao(){
+  if(!D||!D.materias)return;
+  for(const m of D.materias){
+    const expected=inferCorMat(m.codigo,m.categoria,m.cor);
+    if(m.cor!==expected){
+      m.cor=expected;
+      try{await rpc('fac_exec',{tabela:'fac_materias',acao:'update',dados:{cor:expected},alvo:String(m.id)});}catch(e){}
+    }
+  }
+}
+
+async function ensureLigecc(){
+  if(!D||!D.materias)return;
+  if(D.materias.some(m=>m.codigo==='LIGECC' || m.nome==='Liga de Gastroenterologia Clínica e Cirúrgica'))return;
+  try{
+    if(!D.semestres.some(s=>s.id==='2026-2')){
+      await rpc('fac_exec',{tabela:'fac_semestres',acao:'insert',dados:{id:'2026-2',nome:'2026.2 · 2º Semestre',ordem:2}});
+    }
+    const insRes=await rpc('fac_exec',{tabela:'fac_materias',acao:'insert',dados:{
+      semestre_id:'2026-2',
+      codigo:'LIGECC',
+      nome:'Liga de Gastroenterologia Clínica e Cirúrgica',
+      categoria:'Liga',
+      creditos:0,
+      horas_extensao:0,
+      meta_horas:0,
+      meta_horas_mensal:0,
+      presenca_min:75,
+      cor:'rx',
+      regras_nota:{icone:'🫄',grupos:[],exame_modo:'media2',continua:true}
+    }});
+    let matId=insRes?.id;
+    if(!matId){
+      const after=await rpc('fac_ler',{});
+      const found=(after.materias||[]).find(m=>m.codigo==='LIGECC');
+      matId=found?.id;
+    }
+    if(matId){
+      const aulas=[
+        {titulo:'Aula 1 - Desenvolvimento da Anatomia Humana',data:'2026-08-19',presente:false},
+        {titulo:'Aula 2 - Hemorragia Digestiva Varicosa e Não Varicosa',data:'2026-09-11',presente:true},
+        {titulo:'Aula 3 - Fisiopatologia da Hipertensão Portal',data:'2026-10-14',presente:true},
+        {titulo:'Aula 4 - Colonoscopia para o Médico Generalista',data:'2026-10-26',presente:false},
+        {titulo:'Aula 5 - Aula Teórico-Prática de Videolaparoscopia',data:'2026-11-17',presente:true}
+      ];
+      for(const a of aulas){
+        await rpc('fac_exec',{tabela:'fac_atividades_extras',acao:'insert',dados:{
+          semestre_id:'2026-2',
+          materia_id:matId,
+          tipo_registro:'aula_liga',
+          titulo:a.titulo,
+          data:a.data,
+          presente:a.presente
+        }});
+      }
+    }
+    D=await rpc('fac_ler',{});
+    D.atividades_extras=D.atividades_extras||[];
+  }catch(e){}
+}
+
+const load=async()=>{
+  D=await rpc('fac_ler',{});
+  D.atividades_extras=D.atividades_extras||[];
+  await autoCheckProvasPassadas();
+
+  if(!D.semestres.some(s=>s.id==='2026-1') && !localStorage.hist2026Imported){
+    await importarHistorico2026(false);
+    return;
+  }
+
+  await ensureLigecc();
+  await syncCoresPadrao();
+
+  if(D.semestres.some(s=>s.id==='2027-1')){
+    semId='2027-1';
+  }else if(D.semestres.length && !D.semestres.some(s=>s.id===semId)){
+    semId=D.semestres[D.semestres.length-1].id;
+  }
+  const btnImp=$('#btnImportHist');
+  if(btnImp && D.semestres.some(s=>s.id==='2026-1'))btnImp.style.display='none';
+
+  renderSubSemestres();
+  render();
+};
+const ex=(t,a,d,id)=>rpc('fac_exec',{tabela:t,acao:a,dados:d||{},alvo:id==null?null:String(id)}).then(load);
+
+function calcHorasSlot(ini,fim){
+  const [h1,m1]=ini.split(':').map(Number),[h2,m2]=fim.split(':').map(Number);
+  return Math.max(0,+(((h2*60+m2)-(h1*60+m1))/60).toFixed(2));
+}
+
+function calcFaltasMat(mat){
+  const chTotal=(+mat.creditos||0)*15;
+  const maxPct=100-(+mat.presenca_min||75);
+  const maxHoras=+(chTotal*(maxPct/100)).toFixed(2);
+  const faltasList=D.faltas.filter(f=>f.materia_id==mat.id);
+  const horasFaltadas=+faltasList.reduce((s,f)=>s+ +f.horas,0).toFixed(2);
+  const pctUsada=maxHoras>0?+(horasFaltadas/maxHoras*100).toFixed(1):0;
+  const pctTotalCh=chTotal>0?+(horasFaltadas/chTotal*100).toFixed(1):0;
+  const horasRestantes=Math.max(0,+(maxHoras-horasFaltadas).toFixed(2));
+
+  const slots=D.horarios.filter(h=>h.materia_id==mat.id);
+  let mediaHorasPorDia=2;
+  if(slots.length){
+    const porDia={};
+    slots.forEach(s=>{porDia[s.dia_semana]=(porDia[s.dia_semana]||0)+calcHorasSlot(s.hora_inicio,s.hora_fim);});
+    const diasArr=Object.values(porDia);
+    mediaHorasPorDia=diasArr.reduce((a,b)=>a+b,0)/diasArr.length;
+  }
+  const diasRestantes=mediaHorasPorDia>0?Math.floor(horasRestantes/mediaHorasPorDia):0;
+  return{chTotal,maxPct,maxHoras,horasFaltadas,pctUsada,pctTotalCh,horasRestantes,diasRestantes,faltasList};
+}
+
+function calcMediaMat(mat){
+  const regras=mat.regras_nota||{grupos:[],exame_modo:'media2'};
+  if(regras.apenas_aprovacao){
+    return{media:null,mediaFinal:null,status:'Aprovado',detalhes:[],isParcial:false};
+  }
+  const allAvs=D.avaliacoes.filter(a=>a.materia_id==mat.id);
+  const grupos=regras.grupos||[];
+
+  if(!allAvs.length)return{media:null,mediaFinal:null,status:'Sem avaliações',detalhes:[],isParcial:false};
+
+  const isParcial=allAvs.some(a=>a.nota==null || a.nota==='');
+
+  let mediaSemestre=null;
+  let reprovadoDireto=false;
+  const detalhes=[];
+
+  if(grupos.length){
+    let somaPonderada=0,somaPesos=0;
+    for(const g of grupos){
+      const avsGrupo=allAvs.filter(a=>a.grupo_id===g.id);
+      if(!avsGrupo.length)continue;
+      let subMedia=0;
+      if(g.tipo_calc==='soma'){
+        subMedia=avsGrupo.reduce((s,x)=>s+(x.nota!=null&&x.nota!==''?+x.nota:0),0);
+      }else if(g.tipo_calc==='ponderada'){
+        const sp=avsGrupo.reduce((s,x)=>s+ +x.peso,0)||1;
+        subMedia=avsGrupo.reduce((s,x)=>s+((x.nota!=null&&x.nota!==''?+x.nota:0) * +x.peso),0)/sp;
+      }else{
+        subMedia=avsGrupo.reduce((s,x)=>s+(x.nota!=null&&x.nota!==''?+x.nota:0),0)/avsGrupo.length;
+      }
+      subMedia=+subMedia.toFixed(2);
+      const pesoG=+g.peso||1;
+      somaPonderada+=subMedia*pesoG;
+      somaPesos+=pesoG;
+      if(g.min5 && subMedia<5.0)reprovadoDireto=true;
+      detalhes.push({nome:g.nome,media:subMedia,peso:pesoG,min5:g.min5});
+    }
+    if(somaPesos>0){
+      if(regras.modo_geral==='soma'){
+        mediaSemestre=+somaPonderada.toFixed(2);
+      }else{
+        mediaSemestre=+(somaPonderada/somaPesos).toFixed(2);
+      }
+    }
+  }else{
+    const sp=allAvs.reduce((s,x)=>s+ +x.peso,0)||1;
+    mediaSemestre=+(allAvs.reduce((s,x)=>s+((x.nota!=null&&x.nota!==''?+x.nota:0) * +x.peso),0)/sp).toFixed(2);
+  }
+
+  let mediaFinal=mediaSemestre;
+  let status='Cursando';
+  if(mediaSemestre!=null){
+    if(isParcial){
+      status='Parcial';
+    }else if(reprovadoDireto){
+      status='Reprovado (mín. 5,0 na prática)';
+    }else if(mediaSemestre>=5.0){
+      status='Aprovado';
+    }else if(mat.nota_exame!=null && mat.nota_exame!==''){
+      const exNota=+mat.nota_exame;
+      mediaFinal=regras.exame_modo==='substitui'?exNota:+((mediaSemestre+exNota)/2).toFixed(2);
+      status=mediaFinal>=5.0?'Aprovado no Exame':'Reprovado';
+    }else if(mediaSemestre>=2.5){
+      status='Exame Final';
+    }else{
+      status='Reprovado';
+    }
+  }
+  return{media:mediaSemestre,mediaFinal,status,detalhes,isParcial};
+}
+
+function getDacConfig(){
+  const raw=D.configs.find(c=>c.chave==='dac_unicamp');
+  return raw?JSON.parse(raw.valor):{
+    total_curso:271,
+    obrig_base:0,
+    elet_b1_base:0,
+    elet_b2_base:0,
+    ext_base:0,
+    total_obrig:253,
+    total_elet_b1:12,
+    total_elet_b2:6,
+    total_ext:405
+  };
+}
+
+function calcDacPanorama(){
+  const cfg=getDacConfig();
+  const mats=D.materias;
+  let totObrig=0,totB1=0,totB2=0,totExt=0;
+  const listaObrig=[],listaB1=[],listaB2=[],listaExt=[],listaLigas=[];
+
+  mats.forEach(m=>{
+    const cr=+m.creditos||0;
+    if(m.categoria==='Obrigatória'){totObrig+=cr;listaObrig.push({m,val:cr+' créd.'});}
+    else if(m.categoria==='Eletiva (Bloco 1)'){totB1+=cr;listaB1.push({m,val:cr+' créd.'});}
+    else if(m.categoria==='Eletiva (Bloco 2 - Enf.)'){totB2+=cr;listaB2.push({m,val:cr+' créd.'});}
+    else if(m.categoria==='Liga'){
+      const aulas=D.atividades_extras.filter(x=>x.materia_id==m.id && x.tipo_registro==='aula_liga');
+      const assistidas=aulas.filter(x=>x.presente).length;
+      listaLigas.push({m,assistidas,totalAulas:aulas.length});
+    }
+
+    const hrsExt=m.categoria==='Extensão'?(+m.meta_horas||+m.horas_extensao||0):(+m.horas_extensao||0);
+    if(hrsExt>0){totExt+=hrsExt;listaExt.push({m,val:hrsExt+'h'});}
+  });
+
+  const totObtidos=cfg.obrig_base+cfg.elet_b1_base+cfg.elet_b2_base+totObrig+totB1+totB2;
+  const faltamTotal=Math.max(0,cfg.total_curso-totObtidos);
+  const faltamObrig=Math.max(0,cfg.total_obrig-(cfg.obrig_base+totObrig));
+  const faltamB1=Math.max(0,cfg.total_elet_b1-(cfg.elet_b1_base+totB1));
+  const faltamB2=Math.max(0,cfg.total_elet_b2-(cfg.elet_b2_base+totB2));
+  const faltamExt=Math.max(0,cfg.total_ext-(cfg.ext_base+totExt));
+  return{
+    cfg,totObtidos,faltamTotal,faltamObrig,faltamB1,faltamB2,faltamExt,
+    listaObrig,listaB1,listaB2,listaExt,listaLigas
+  };
+}
+
+const dw=d=>{
+  if(!d)return'';
+  return new Date(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8,10)).toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'short'});
+};
+const diffDays=d=>{
+  const t=new Date(today()+'T00:00:00'),alvo=new Date(d+'T00:00:00');
+  return Math.round((alvo-t)/86400000);
+};
+const tipoTagClass=t=>{
+  if(t==='Prova')return'al';
+  if(t==='Estudo Dirigido')return'am';
+  if(t==='Trabalho em grupo')return'az';
+  if(t==='Prática')return'vd';
+  if(t==='Apresentação')return'rx';
+  return'rs';
+};
+
+function buildAutoLembretes(){
+  const autos=[];
+  const avs=D.avaliacoes.filter(a=>a.semestre_id===semId && !a.concluido);
+
+  for(const a of avs){
+    const dd=diffDays(a.data_entrega);
+    const m=matById(a.materia_id);
+    if(dd===15 || dd===7 || (dd<=3 && dd>=0)){
+      const subs=[];
+      if(a.tipo==='Prática' && a.local_pratica){
+        subs.push({
+          id:null,
+          texto:a.local_pratica==='HC/Caism'?'Levar Scrub (HC/Caism)':`Levar Jaleco (${a.local_pratica})`,
+          concluido:false
+        });
+      }
+      D.lembretes.filter(l=>String(l.avaliacao_id)===String(a.id)).forEach(l=>{
+        subs.push({id:l.id,texto:l.titulo,concluido:l.concluido});
+      });
+
+      autos.push({
+        id:'av_'+a.id,
+        titulo:a.titulo,
+        matObj:m||null,
+        tipo:a.tipo,
+        tipoCls:tipoTagClass(a.tipo),
+        sub:dw(a.data_entrega),
+        subs,
+        tag:dd===0?'Hoje':`Faltam ${dd}d`,
+        onClick:`editAvaliacao(${a.id})`
+      });
+    }
+  }
+
+  for(const exAt of D.atividades_extras.filter(x=>x.tipo_registro==='marco_ic' && !x.concluido && x.data)){
+    const dd=diffDays(exAt.data);
+    if(dd>=0 && dd<=15){
+      const m=matById(exAt.materia_id);
+      autos.push({
+        id:'ic_'+exAt.id,
+        titulo:`IC: ${exAt.titulo}`,
+        matObj:m||null,
+        tipo:'Iniciação Científica',
+        tipoCls:'rx',
+        sub:dw(exAt.data),
+        subs:[],
+        tag:dd===0?'Hoje':`Faltam ${dd}d`,
+        onClick:`openMateriaDrawer(${exAt.materia_id})`
+      });
+    }
+  }
+
+  for(const r of D.resumos.filter(x=>x.semestre_id===semId && x.status==='Em andamento' && x.avaliacao_id)){
+    const av=D.avaliacoes.find(x=>x.id==r.avaliacao_id);
+    const m=matById(r.materia_id);
+    if(av && !av.concluido){
+      const dd=diffDays(av.data_entrega);
+      if(dd>=0 && dd<=7){
+        autos.push({
+          id:'res_'+r.id,
+          titulo:`Finalizar resumo: ${r.titulo}`,
+          matObj:m||null,
+          tipo:'Resumo',
+          tipoCls:'rx',
+          sub:`Para ${av.titulo} (${dw(av.data_entrega)})`,
+          subs:[],
+          tag:dd===0?'Hoje':`Faltam ${dd}d`,
+          onClick:`editResumo(${r.id})`
+        });
+      }
+    }
+  }
+  return autos;
+}
+
+function renderMiniCal(){
+  const firstDow=(new Date(calAno,calMes,1).getDay()+6)%7;
+  const daysInMonth=new Date(calAno,calMes+1,0).getDate();
+  const avDates=new Set(D.avaliacoes.filter(a=>a.semestre_id===semId).map(a=>a.data_entrega));
+  D.atividades_extras.filter(x=>x.data && ['aula_liga','marco_ic','ponto_horas'].includes(x.tipo_registro)).forEach(x=>avDates.add(x.data));
+
+  let cells='';
+  for(let i=0;i<firstDow;i++)cells+='<div></div>';
+  for(let d=1;d<=daysInMonth;d++){
+    const dt=calAno+'-'+p(calMes+1)+'-'+p(d);
+    const cls=['cal-day',dt===today()?'tod':'',dt===calDiaSel?'on':'',avDates.has(dt)?'has':''].filter(Boolean).join(' ');
+    cells+=`<button class="${cls}" onclick="calDiaSel='${dt}';render()">${d}</button>`;
+  }
+
+  const selDow=new Date(calDiaSel+'T12:00:00').getDay();
+  const aulasDia=D.horarios.filter(h=>h.semestre_id===semId && h.dia_semana===selDow);
+  const entregasDia=D.avaliacoes.filter(a=>a.semestre_id===semId && a.data_entrega===calDiaSel);
+  const extrasDia=D.atividades_extras.filter(x=>x.data===calDiaSel && ['aula_liga','marco_ic','ponto_horas'].includes(x.tipo_registro));
+
+  return`
+  <div class="card" style="padding:20px">
+    <div class="sp" style="margin-bottom:8px">
+      <button class="ghost" style="padding:6px 10px" onclick="mvCal(-1)">←</button>
+      <span class="tag rx" style="font-size:11px;padding:5px 12px">${MESES[calMes]} ${calAno}</span>
+      <button class="ghost" style="padding:6px 10px" onclick="mvCal(1)">→</button>
+    </div>
+    <div class="cal-grid">
+      ${['SEG','TER','QUA','QUI','SEX','SÁB','DOM'].map(x=>`<div class="cal-hd">${x}</div>`).join('')}
+      ${cells}
+    </div>
+    <button class="fs-save" style="width:100%;padding:12px;font-size:13px;margin-bottom:16px" onclick="openLauncher('avaliacao')">＋ Adicionar prova / entrega</button>
+
+    <div class="sp" style="margin-bottom:10px">
+      <div>
+        <h3 style="font-size:16px">${new Date(calDiaSel+'T12:00:00').toLocaleDateString('pt-BR',{day:'numeric',month:'long'})}</h3>
+        <small>Linha do tempo · ${DIAS[selDow]}</small>
+      </div>
+      <button class="ghost" onclick="openHorarioModal()">＋ Aula</button>
+    </div>
+
+    ${entregasDia.map(a=>{
+      const m=matById(a.materia_id);
+      return`<div class="tl-item" onclick="editAvaliacao(${a.id})">
+        <div class="tl-time">Entrega</div>
+        <div class="tl-card pastel-card al" style="padding:11px 14px">
+          <b>${a.titulo}</b>
+          <small style="color:var(--tx)">${m?matLabel(m):''} · ${a.tipo}${a.local_pratica?' ('+a.local_pratica+')':''}${a.nome_grupo?' · Grupo: '+a.nome_grupo:''}</small>
+        </div>
+      </div>`;
+    }).join('')}
+
+    ${extrasDia.map(exAt=>{
+      const m=matById(exAt.materia_id);
+      const lblTipo=exAt.tipo_registro==='aula_liga'?'Aula Liga':exAt.tipo_registro==='marco_ic'?'Marco IC':'Plantão/Estágio';
+      return`<div class="tl-item" onclick="openMateriaDrawer(${exAt.materia_id})">
+        <div class="tl-time">${exAt.hora_inicio||lblTipo}</div>
+        <div class="tl-card pastel-card rx" style="padding:11px 14px">
+          <b>${exAt.titulo}</b>
+          <small style="color:var(--tx)">${m?matLabel(m):''} · ${lblTipo}${exAt.local?' · '+exAt.local:''}</small>
+        </div>
+      </div>`;
+    }).join('')}
+
+    ${aulasDia.map(h=>{
+      const m=h.materia_id?matById(h.materia_id):null;
+      const c=m?corObj(inferCorMat(m.codigo,m.categoria,m.cor)):{bg:'#EFE7DC',tx:'#2B231D'};
+      return`<div class="tl-item" onclick="editHorario(${h.id})">
+        <div class="tl-time">${h.hora_inicio}</div>
+        <div class="tl-card" style="background:${c.bg};color:${c.tx}">
+          <b>${m?matLabelHTML(m):(h.titulo_livre||'Atividade')}</b>
+          <small style="color:${c.tx};opacity:.8">${h.hora_inicio} – ${h.hora_fim}</small>
+        </div>
+      </div>`;
+    }).join('')||((!entregasDia.length && !extrasDia.length)?'<small class="mut" style="padding:8px 0">Nenhuma aula ou entrega neste dia.</small>':'')}
+  </div>`;
+}
+function mvCal(dir){calMes+=dir;if(calMes<0){calMes=11;calAno--;}if(calMes>11){calMes=0;calAno++;}render();}
+
+function renderCardsMaterias(targetSemId,isHistView=false){
+  let mats=getMatsDoSemestre(targetSemId).filter(m=>filtroMatCat==='Todas'||m.categoria===filtroMatCat);
+  if(buscaTxt)mats=mats.filter(m=>(m.nome+' '+(m.codigo||'')).toLowerCase().includes(buscaTxt));
+
+  return`
+  <div class="cards-3col">
+    ${mats.map(m=>{
+      const c=corObj(inferCorMat(m.codigo,m.categoria,m.cor));
+      const isLiga=m.categoria==='Liga';
+      const isExt=m.categoria==='Extensão';
+      const isIC=m.categoria==='IC';
+      const isEst=m.categoria==='Estágio';
+      const contBadge=m.regras_nota?.continua?(m.regras_nota?.encerrada_em?' · Encerrada':' · Contínua'):'';
+
+      if(isLiga){
+        const aulas=D.atividades_extras.filter(x=>x.materia_id==m.id && x.tipo_registro==='aula_liga');
+        const pres=aulas.filter(x=>x.presente).length;
+        const pctPres=aulas.length?Math.round(pres/aulas.length*100):100;
+        const mesAtual=today().slice(0,7);
+        const hrsMes=D.atividades_extras.filter(x=>x.materia_id==m.id && x.tipo_registro==='ponto_horas' && (x.data||'').startsWith(mesAtual)).reduce((s,x)=>s+ +x.horas,0);
+        return`
+        <div class="pastel-card click" style="background:${c.bg}" onclick="openMateriaDrawer(${m.id})">
+          <div class="sp">
+            <div style="display:flex;align-items:center;gap:8px">
+              <span class="mat-ico-badge">${getMatEmoji(m)}</span>
+              <span class="tag dk" style="margin-top:0">Liga${contBadge}</span>
+            </div>
+            <small style="font-weight:800;color:${c.tx}">${m.codigo?m.codigo+' · ':''}${pctPres}% pres.</small>
+          </div>
+          <h3 style="font-size:17px;margin:10px 0 6px">${m.nome}</h3>
+          <div class="sp" style="margin-top:10px;font-size:12px;font-weight:700">
+            <span>${pres}/${aulas.length} aula(s)</span>
+            ${m.meta_horas_mensal>0?`<span>Estágio mês: ${hrsMes}/${m.meta_horas_mensal}h</span>`:''}
+          </div>
+          ${!isHistView?`<div class="bar"><i style="width:${Math.min(pctPres,100)}%;background:${pctPres<75?'var(--al)':'var(--graf)'}"></i></div>`:''}
+          <small style="color:var(--tx);opacity:.72;margin-top:4px">Toque para aulas, notas rápidas e plantões</small>
+        </div>`;
+      }
+
+      if(isExt || isIC || isEst){
+        const hrsFeitas=D.atividades_extras.filter(x=>x.materia_id==m.id && x.tipo_registro==='ponto_horas').reduce((s,x)=>s+ +x.horas,0);
+        const metaH=+m.meta_horas||0;
+        const pctH=metaH>0?Math.min(100,Math.round(hrsFeitas/metaH*100)):0;
+        const topRight=[m.codigo,metaH>0?metaH+'h totais':''].filter(Boolean).join(' · ');
+        return`
+        <div class="pastel-card click" style="background:${c.bg}" onclick="openMateriaDrawer(${m.id})">
+          <div class="sp">
+            <div style="display:flex;align-items:center;gap:8px">
+              <span class="mat-ico-badge">${getMatEmoji(m)}</span>
+              <span class="tag dk" style="margin-top:0">${m.categoria}${contBadge}</span>
+            </div>
+            <small style="font-weight:800;color:${c.tx}">${topRight}</small>
+          </div>
+          <h3 style="font-size:17px;margin:10px 0 4px">${m.nome}</h3>
+          ${m.professor?`<small style="color:var(--tx);opacity:.8">Prof./Orient.: ${m.professor}</small>`:''}
+          ${m.local?`<small style="color:var(--tx);opacity:.8">Local: ${m.local}</small>`:''}
+          ${(isEst && metaH>0)?`
+            <div class="sp" style="margin-top:10px;font-size:12px;font-weight:700"><span>Cumpridas: ${hrsFeitas}h / ${metaH}h</span><span>${pctH}%</span></div>
+            <div class="bar"><i style="width:${pctH}%;background:var(--graf)"></i></div>
+          `:''}
+          <small style="color:var(--tx);opacity:.72;margin-top:6px">Toque para abrir detalhes e registros</small>
+        </div>`;
+      }
+
+      const fl=calcFaltasMat(m);
+      const md=calcMediaMat(m);
+      const pend=D.avaliacoes.filter(a=>a.materia_id==m.id && !a.concluido).length;
+      const mediaTxt=m.regras_nota?.apenas_aprovacao?'Aprovado':(md.mediaFinal!=null?md.mediaFinal.toFixed(1):'—');
+
+      if(isHistView){
+        return`
+        <div class="pastel-card click" style="background:${c.bg}" onclick="openMateriaDrawer(${m.id})">
+          <div class="sp">
+            <div style="display:flex;align-items:center;gap:8px">
+              <span class="mat-ico-badge">${getMatEmoji(m)}</span>
+              <span class="tag dk" style="margin-top:0">${m.categoria}</span>
+            </div>
+            <small style="font-weight:800;color:${c.tx}">${m.codigo?m.codigo+' · ':''}${m.creditos} créd.${m.horas_extensao?' · '+m.horas_extensao+'h ext.':''}</small>
+          </div>
+          <h3 style="font-size:17px;margin:10px 0 8px">${m.nome}</h3>
+          <div class="sp" style="margin-top:8px;font-size:13px;font-weight:800">
+            <span>Média: ${mediaTxt}</span>
+            ${md.isParcial?'<span class="tag am" style="margin:0">Parcial</span>':(md.status==='Aprovado'?'<span class="tag vd" style="margin:0">Aprovado</span>':'')}
+          </div>
+        </div>`;
+      }
+
+      return`
+      <div class="pastel-card click" style="background:${c.bg}" onclick="openMateriaDrawer(${m.id})">
+        <div class="sp">
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="mat-ico-badge">${getMatEmoji(m)}</span>
+            <span class="tag dk" style="margin-top:0">${m.categoria}</span>
+          </div>
+          <small style="font-weight:800;color:${c.tx}">${m.codigo?m.codigo+' · ':''}${m.creditos} créd.${m.horas_extensao?' · '+m.horas_extensao+'h ext.':''}</small>
+        </div>
+        <h3 style="font-size:17px;margin:10px 0 6px">${m.nome}</h3>
+        <div class="sp" style="margin-top:10px;font-size:12px;font-weight:700">
+          <span>Pode faltar: ${fl.diasRestantes} dia(s)</span>
+          <span>Média: ${mediaTxt}${md.isParcial?' (Parcial)':''}</span>
+        </div>
+        <div class="bar"><i style="width:${Math.min(fl.pctUsada,100)}%;background:${fl.pctUsada>=85?'var(--al)':'var(--graf)'}"></i></div>
+        <small style="color:var(--tx);opacity:.72;margin-top:4px">${pend} pendente(s) · toque para panorama e notas</small>
+      </div>`;
+    }).join('')||'<div class="card"><p class="mut" style="margin:0">Nenhuma matéria ou liga ativa neste semestre. Toque em "+ Nova" para cadastrar.</p></div>'}
+  </div>`;
+}
+
+const V={
+  h:()=>{
+    const hors=D.horarios.filter(h=>h.semestre_id===semId);
+    const autos=buildAutoLembretes();
+    const renderSlot=h=>{
+      const m=h.materia_id?matById(h.materia_id):null;
+      const c=m?corObj(inferCorMat(m.codigo,m.categoria,m.cor)):{bg:'#EFE7DC',tx:'#2B231D'};
+      return`<div class="slot-card" style="background:${c.bg};color:${c.tx}" onclick="editHorario(${h.id})">
+        <span style="font-weight:700;opacity:.8">${h.hora_inicio} – ${h.hora_fim}</span>
+        <b>${m?matLabelHTML(m):(h.titulo_livre||'Atividade')}</b>
+      </div>`;
+    };
+
+    const dataHoje=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
+    const lembretesAtivos=D.lembretes.filter(l=>!l.avaliacao_id && !l.concluido);
+    const lembretesConcluidos=D.lembretes.filter(l=>!l.avaliacao_id && l.concluido);
+    const avsConcluidas=D.avaliacoes.filter(a=>a.semestre_id===semId && a.concluido);
+
+    return`
+    <div class="dash-split">
+      <div>
+        <div style="margin-bottom:16px">
+          <h1>Olá, Futura Enfermeira! 👩🏻‍⚕️</h1>
+          <small style="font-size:13px;margin-top:3px;text-transform:capitalize">${dataHoje}</small>
+          ${buildClimaHTML()}
+        </div>
+
+        <div class="sp">
+          <h2 style="margin-top:6px">Grade Horária da Semana</h2>
+          <button class="ghost" onclick="openHorarioModal()">＋ Horário</button>
+        </div>
+
+        <div class="grade-mobile">
+          <div class="week-tabs">
+            ${[1,2,3,4,5].map(d=>`<button class="${diaSel===d?'on':''}" onclick="diaSel=${d};render()">${DIAS[d].slice(0,3)}</button>`).join('')}
+          </div>
+          <div class="card">
+            ${hors.filter(h=>h.dia_semana===diaSel).map(renderSlot).join('')||'<p class="mut" style="margin:6px 0">Sem aulas cadastradas neste dia.</p>'}
+          </div>
+        </div>
+
+        <div class="grade-table">
+          ${[1,2,3,4,5].map(d=>`
+            <div class="day-col">
+              <h4>${DIAS[d]}</h4>
+              ${hors.filter(h=>h.dia_semana===d).map(renderSlot).join('')||'<small class="mut" style="text-align:center">Livre</small>'}
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="sp" style="margin-top:16px">
+          <div style="display:flex;align-items:center;gap:8px">
+            <h2 style="margin:0">Lembretes</h2>
+            <div class="vp-sw">
+              <button class="${lembTab==='ativos'?'on':''}" onclick="lembTab='ativos';render()">Ativos</button>
+              <button class="${lembTab==='concluidos'?'on':''}" onclick="lembTab='concluidos';render()">Concluídos (${lembretesConcluidos.length+avsConcluidas.length})</button>
+            </div>
+          </div>
+          <div style="display:flex;gap:6px">
+            <button class="ghost" onclick="exportarSemanaIOS()">📤 Exportar</button>
+            <button class="ghost" onclick="openLauncher('lembrete')">＋ Lembrete</button>
+          </div>
+        </div>
+
+        ${lembTab==='ativos'?`
+          <div class="list-box">
+            <ul>
+              ${autos.map(a=>`
+                <li onclick="${a.onClick}">
+                  <div style="flex:1">
+                    <b>${a.titulo}</b>
+                    <small>${a.sub}</small>
+                    <div>
+                      ${a.matObj?`<span class="tag ${inferCorMat(a.matObj.codigo,a.matObj.categoria,a.matObj.cor)}">${matLabelHTML(a.matObj)}</span>`:''}
+                      ${a.tipo?`<span class="tag ${a.tipoCls}">${a.tipo}</span>`:''}
+                    </div>
+                    ${a.subs&&a.subs.length?`
+                      <div class="sub-lemb-list" onclick="event.stopPropagation()">
+                        ${a.subs.map(s=>`
+                          <div class="sub-lemb">
+                            ${s.id?`<div class="chk-sub ${s.concluido?'on':''}" onclick="toggleLembrete(${s.id})">${s.concluido?'✓':''}</div>`:''}
+                            <span style="${s.concluido?'text-decoration:line-through;opacity:.6':''}">⚠️ ${s.texto}</span>
+                          </div>
+                        `).join('')}
+                      </div>
+                    `:''}
+                  </div>
+                  <span class="tag al">${a.tag}</span>
+                </li>
+              `).join('')}
+              ${lembretesAtivos.map(l=>{
+                const m=l.materia_id?matById(l.materia_id):null;
+                const dd=l.data_limite?diffDays(l.data_limite):null;
+                return`
+                <li onclick="toggleLembrete(${l.id})">
+                  <div style="display:flex;align-items:center;gap:10px;flex:1">
+                    <div class="chk-box"></div>
+                    <div>
+                      <b>${l.titulo}</b>
+                      ${l.data_limite?`<small>${dw(l.data_limite)}</small>`:''}
+                      <div>
+                        ${m?`<span class="tag ${inferCorMat(m.codigo,m.categoria,m.cor)}">${matLabelHTML(m)}</span>`:'<span class="tag rx">Lembrete pessoal</span>'}
+                      </div>
+                    </div>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:6px">
+                    ${dd!=null?`<span class="tag al">${dd===0?'Hoje':(dd<0?'Atrasado':'Faltam '+dd+'d')}</span>`:''}
+                    <button class="sh-close" style="padding:5px 9px;font-size:11px" onclick="event.stopPropagation();delLembrete(${l.id})">✕</button>
+                  </div>
+                </li>`;
+              }).join('')}
+              ${(!autos.length && !lembretesAtivos.length)?'<p class="mut" style="padding:14px 0;margin:0">Nenhum lembrete ativo no momento.</p>':''}
+            </ul>
+          </div>
+        `:`
+          <div class="list-box">
+            <ul>
+              ${lembretesConcluidos.map(l=>{
+                const m=l.materia_id?matById(l.materia_id):null;
+                return`
+                <li onclick="toggleLembrete(${l.id})">
+                  <div style="display:flex;align-items:center;gap:10px;flex:1">
+                    <div class="chk-box on">✓</div>
+                    <div>
+                      <b style="text-decoration:line-through;opacity:.6">${l.titulo}</b>
+                      <small>${m?matLabel(m):'Lembrete pessoal'} · Toque para reativar</small>
+                    </div>
+                  </div>
+                  <button class="sh-close" style="padding:5px 9px;font-size:11px" onclick="event.stopPropagation();delLembrete(${l.id})">✕</button>
+                </li>`;
+              }).join('')}
+              ${avsConcluidas.map(a=>{
+                const m=matById(a.materia_id);
+                return`
+                <li onclick="editAvaliacao(${a.id})">
+                  <div style="display:flex;align-items:center;gap:10px;flex:1">
+                    <div class="chk-box on" onclick="event.stopPropagation();toggleAvConcluida(${a.id})">✓</div>
+                    <div>
+                      <b style="text-decoration:line-through;opacity:.6">${a.titulo}</b>
+                      <small>${dw(a.data_entrega)}${m?' · '+matLabel(m):''} · ${a.nota!=null&&a.nota!==''?'Nota '+a.nota:'Aguardando nota (conta 0)'}</small>
+                    </div>
+                  </div>
+                  <span class="tag vd">Concluída</span>
+                </li>`;
+              }).join('')}
+              ${(!lembretesConcluidos.length && !avsConcluidas.length)?'<p class="mut" style="padding:14px 0;margin:0">Nenhum item concluído ainda.</p>':''}
+            </ul>
+          </div>
+        `}
+      </div>
+
+      <div>${renderMiniCal()}</div>
+    </div>`;
+  },
+
+  m:()=>{
+    const semAtualObj=D.semestres.find(s=>s.id==='2027-1')||{nome:'2027.1 · 3º Semestre'};
+    return`
+    <div class="sp">
+      <div>
+        <small class="cap">Semestre Atual · ${semAtualObj.nome}</small>
+        <h1 style="font-size:22px">Matérias, Extensões, Ligas & Estágios</h1>
+      </div>
+      <button class="ghost" onclick="openLauncher('materia',{targetSem:'2027-1'})">＋ Nova</button>
+    </div>
+
+    <div class="chips-scroll" style="margin-top:14px">
+      ${['Todas',...CATS_MAT].map(c=>`<button class="chip-f ${filtroMatCat===c?'on':''}" onclick="filtroMatCat='${c}';render()">${c}</button>`).join('')}
+    </div>
+    ${renderCardsMaterias('2027-1',false)}`;
+  },
+
+  s:()=>{
+    const dac=calcDacPanorama();
+    const semTarget=D.semestres.find(s=>s.id===histSemId)||{id:histSemId,nome:histSemId};
+    const mats=getMatsDoSemestre(histSemId);
+    const totCreds=mats.reduce((s,m)=>s+ +m.creditos,0);
+    const totExt=mats.reduce((s,m)=>s+(m.categoria==='Extensão'?(+m.meta_horas||0):(+m.horas_extensao||0)),0);
+
+    return`
+    <div class="card" style="margin-bottom:18px">
+      <div class="sp" style="margin-bottom:10px">
+        <div>
+          <span class="cap">Integralização Curricular · DAC Unicamp (Catálogo 2027 · Curso 21 AA)</span>
+          <h3 style="font-size:16px;margin-top:2px">${dac.totObtidos} de ${dac.cfg.total_curso} créditos cursados · Faltam ${dac.faltamTotal} créditos totais</h3>
+        </div>
+        <button class="ghost" onclick="openDacModal()">Ajustar DAC</button>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px">
+        <div class="pastel-card az click" style="padding:12px 14px;border-radius:18px" onclick="openDacDetail('obrig')">
+          <small class="cap">Obrigatórias ↗</small>
+          <b style="font-size:15px">Faltam ${dac.faltamObrig} créd.</b>
+          <small>Meta: ${dac.cfg.total_obrig} créd.</small>
+        </div>
+        <div class="pastel-card am click" style="padding:12px 14px;border-radius:18px" onclick="openDacDetail('b1')">
+          <small class="cap">Eletivas Bloco 1 ↗</small>
+          <b style="font-size:15px">Faltam ${dac.faltamB1} créd.</b>
+          <small>Meta: ${dac.cfg.total_elet_b1} créd.</small>
+        </div>
+        <div class="pastel-card rx click" style="padding:12px 14px;border-radius:18px" onclick="openDacDetail('b2')">
+          <small class="cap">Eletivas Bloco 2 (Enf.) ↗</small>
+          <b style="font-size:15px">Faltam ${dac.faltamB2} créd.</b>
+          <small>Meta: ${dac.cfg.total_elet_b2} créd.</small>
+        </div>
+        <div class="pastel-card vd click" style="padding:12px 14px;border-radius:18px" onclick="openDacDetail('ext')">
+          <small class="cap">Horas de Extensão ↗</small>
+          <b style="font-size:15px">Faltam ${dac.faltamExt}h</b>
+          <small>Meta: ${dac.cfg.total_ext}h (inclui obrig.)</small>
+        </div>
+        <div class="pastel-card rs click" style="padding:12px 14px;border-radius:18px" onclick="openDacDetail('ligas')">
+          <small class="cap">Ligas Acadêmicas ↗</small>
+          <b style="font-size:15px">${dac.listaLigas.length} liga(s) feita(s)</b>
+          <small>Toque para ver aulas</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="sp">
+      <div>
+        <small class="cap">Histórico & Semestres ${histSemId==='2027-1'?'· Semestre Atual':''}</small>
+        <h1 style="font-size:24px">${semTarget.nome}</h1>
+        <small>${mats.length} componente(s) · ${totCreds} créditos${totExt?' · '+totExt+'h extensão':''}</small>
+      </div>
+      <div style="display:flex;gap:6px">
+        <button class="ghost" onclick="openLauncher('materia',{targetSem:'${histSemId}'})">＋ Adicionar</button>
+      </div>
+    </div>
+    <div class="chips-scroll" style="margin-top:12px">
+      ${[...D.semestres].sort((a,b)=>a.id.localeCompare(b.id)).map(s=>`<button class="chip-f ${histSemId===s.id?'on':''}" onclick="histSemId='${s.id}';render()">${s.nome}</button>`).join('')}
+    </div>
+    ${renderCardsMaterias(histSemId,true)}`;
+  },
+
+  a:()=>{
+    const mats=getMatsDoSemestre(semId);
+    let avs=D.avaliacoes.filter(a=>a.semestre_id===semId);
+    if(filtroAvMat!=='Todas')avs=avs.filter(a=>String(a.materia_id)===String(filtroAvMat));
+    if(filtroAvTipo!=='Todos')avs=avs.filter(a=>a.tipo===filtroAvTipo);
+    if(buscaTxt)avs=avs.filter(a=>a.titulo.toLowerCase().includes(buscaTxt));
+    avs.sort((x,y)=>x.concluido-y.concluido || x.data_entrega.localeCompare(y.data_entrega));
+
+    const renderAvItem=(a,showMatInline)=>{
+      const m=matById(a.materia_id);
+      const dd=diffDays(a.data_entrega);
+      const statusTag=!a.concluido && dd<0 ? '<span class="tag al">Atrasado</span>'
+        : (!a.concluido && dd<=15 ? `<span class="tag al">${dd===0?'Hoje':'Faltam '+dd+'d'}</span>` : '');
+      const vestTag=(a.tipo==='Prática' && a.local_pratica)
+        ? `<span class="tag vd">${a.local_pratica==='HC/Caism'?'🥼 Scrub · HC/Caism':'🥼 Jaleco · '+a.local_pratica}</span>` : '';
+      const grupoTag=a.nome_grupo?`<span class="tag dk">👥 Grupo: ${a.nome_grupo}</span>`:'';
+      const vincAv=a.vinculo_avaliacao_id?D.avaliacoes.find(x=>x.id==a.vinculo_avaliacao_id):null;
+      const vincTag=vincAv?`<span class="tag rx">🔗 Ref: ${vincAv.titulo}</span>`:'';
+      return`
+      <li onclick="editAvaliacao(${a.id})">
+        <div style="display:flex;align-items:center;gap:10px">
+          <div class="chk-box ${a.concluido?'on':''}" onclick="event.stopPropagation();toggleAvConcluida(${a.id})">${a.concluido?'✓':''}</div>
+          <div>
+            <b style="${a.concluido?'text-decoration:line-through;opacity:.6':''}">${a.titulo}</b>
+            <small>${dw(a.data_entrega)}${showMatInline && m?' · '+matLabel(m):''}</small>
+            <div><span class="tag ${tipoTagClass(a.tipo)}">${a.tipo}</span>${grupoTag}${vincTag}${vestTag}${statusTag}</div>
+          </div>
+        </div>
+        <div>${a.nota!=null&&a.nota!==''?`<span class="tag ${+a.nota>=5?'vd':'al'}">Nota ${(+a.nota).toFixed(2)}</span>`:(a.tipo==='Prática'?'<span class="tag vd">Prática</span>':'<small class="mut">0 (sem nota)</small>')}</div>
+      </li>`;
+    };
+
+    let listaHTML='';
+    if(!avs.length){
+      listaHTML='<div class="list-box"><p class="mut" style="padding:14px 0;margin:0">Nenhuma atividade encontrada.</p></div>';
+    }else if(filtroAvMat==='Todas'){
+      const porMat={};
+      avs.forEach(a=>{const k=a.materia_id||'0';(porMat[k]=porMat[k]||[]).push(a);});
+      listaHTML=Object.entries(porMat).map(([mid,items])=>{
+        const m=matById(mid);
+        return`
+        <div class="mat-group-hd">${m?matLabelHTML(m):'Sem matéria'}</div>
+        <div class="list-box"><ul>${items.map(a=>renderAvItem(a,false)).join('')}</ul></div>`;
+      }).join('');
+    }else{
+      listaHTML=`<div class="list-box"><ul>${avs.map(a=>renderAvItem(a,false)).join('')}</ul></div>`;
+    }
+
+    return`
+    <div class="sp">
+      <h1 style="font-size:22px">Provas, Trabalhos & Práticas</h1>
+      <div style="display:flex;gap:6px">
+        <button class="ghost" onclick="openSyncModal()">🔄 Classroom</button>
+        <button class="ghost" onclick="openLauncher('avaliacao')">＋ Adicionar</button>
+      </div>
+    </div>
+    <div class="chips-scroll" style="margin-top:12px">
+      <button class="chip-f ${filtroAvMat==='Todas'?'on':''}" onclick="filtroAvMat='Todas';render()">Todas matérias</button>
+      ${mats.map(m=>`<button class="chip-f ${String(filtroAvMat)===String(m.id)?'on':''}" onclick="filtroAvMat='${m.id}';render()">${matLabelHTML(m)}</button>`).join('')}
+    </div>
+    <div class="chips-scroll">
+      <button class="chip-f ${filtroAvTipo==='Todos'?'on':''}" onclick="filtroAvTipo='Todos';render()">Todos tipos</button>
+      ${TIPOS_AV.map(t=>`<button class="chip-f ${filtroAvTipo===t?'on':''}" onclick="filtroAvTipo='${t}';render()">${t}</button>`).join('')}
+    </div>
+    ${listaHTML}`;
+  },
+
+  f:()=>{
+    const mats=D.materias.filter(m=>m.semestre_id===semId && ['Obrigatória','Eletiva (Bloco 1)','Eletiva (Bloco 2 - Enf.)'].includes(m.categoria));
+    const faltasSem=D.faltas.filter(f=>f.semestre_id===semId);
+    return`
+    <div class="sp">
+      <h1 style="font-size:22px">Controle de Faltas</h1>
+      <button class="ghost" onclick="openLauncher('falta')">＋ Registrar falta</button>
+    </div>
+    <div class="cards-3col" style="margin-top:14px">
+      ${mats.map(m=>{
+        const fl=calcFaltasMat(m);
+        const corBar=fl.pctUsada>=90?'var(--al)':fl.pctUsada>=70?'var(--warn)':'var(--graf)';
+        return`
+        <div class="card">
+          <div class="sp"><b style="display:flex;align-items:center;gap:6px">${matLabelHTML(m)}</b><span class="tag rx">${m.codigo||'S/ Cód.'}</span></div>
+          <div class="bar" style="height:10px;margin-top:14px"><i style="width:${Math.min(fl.pctUsada,100)}%;background:${corBar}"></i></div>
+          <div class="sp" style="font-size:12px;font-weight:700;margin-top:8px">
+            <span>Faltas: ${fl.pctTotalCh}%</span>
+            <span style="color:${fl.diasRestantes<=1?'var(--al)':'var(--vd)'}">Restam ${fl.diasRestantes} dia(s)</span>
+          </div>
+        </div>`;
+      }).join('')||'<div class="card"><p class="mut" style="margin:0">Cadastre suas matérias para acompanhar as faltas.</p></div>'}
+    </div>
+    <h2>Histórico de Faltas (toque para editar)</h2>
+    <div class="list-box">
+      <ul>
+        ${faltasSem.map(f=>`<li onclick="editFalta(${f.id})"><div><b style="display:flex;align-items:center;gap:6px">${matLabelHTML(matById(f.materia_id))||'Matéria'}</b><small>${dw(f.data)} · ${f.periodo}${f.observacao?' · '+f.observacao:''}</small></div><span class="tag al">− ${f.horas}h</span></li>`).join('')||'<p class="mut" style="padding:14px 0;margin:0">Nenhuma falta registrada neste semestre. 🎉</p>'}
+      </ul>
+    </div>`;
+  },
+
+  r:()=>{
+    const mats=getMatsDoSemestre(semId);
+    let res=D.resumos.filter(r=>r.semestre_id===semId);
+    if(filtroResMat!=='Todas')res=res.filter(r=>String(r.materia_id)===String(filtroResMat));
+    if(buscaTxt)res=res.filter(r=>r.titulo.toLowerCase().includes(buscaTxt));
+
+    const renderResItem=r=>{
+      const av=r.avaliacao_id?D.avaliacoes.find(x=>x.id==r.avaliacao_id):null;
+      const stCls=r.status==='Revisado'?'vd':r.status==='Pronto'?'az':'am';
+      return`<li onclick="editResumo(${r.id})">
+        <div>
+          <b>${r.titulo}</b>
+          <small>${r.data_resumo?dw(r.data_resumo):''}${av?' · Vinculado a: '+av.titulo:''}</small>
+          <div><span class="tag ${stCls}">${r.status}</span></div>
+        </div>
+        <a href="${r.link_docs}" target="_blank" onclick="event.stopPropagation()" class="ico-pill" style="background:var(--lrx);color:var(--rx);text-decoration:none">Abrir Docs ↗</a>
+      </li>`;
+    };
+
+    let resHTML='';
+    if(!res.length){
+      resHTML='<div class="list-box"><p class="mut" style="padding:14px 0;margin:0">Nenhum resumo vinculado ainda.</p></div>';
+    }else if(filtroResMat==='Todas'){
+      const porMat={};
+      res.forEach(r=>{const k=r.materia_id||'0';(porMat[k]=porMat[k]||[]).push(r);});
+      resHTML=Object.entries(porMat).map(([mid,items])=>{
+        const m=matById(mid);
+        return`
+        <div class="mat-group-hd">${m?matLabelHTML(m):'Sem matéria'}</div>
+        <div class="list-box"><ul>${items.map(renderResItem).join('')}</ul></div>`;
+      }).join('');
+    }else{
+      resHTML=`<div class="list-box"><ul>${res.map(renderResItem).join('')}</ul></div>`;
+    }
+
+    return`
+    <div class="sp">
+      <h1 style="font-size:22px">Resumos (Google Docs)</h1>
+      <button class="ghost" onclick="openLauncher('resumo')">＋ Novo resumo</button>
+    </div>
+    <div class="chips-scroll" style="margin-top:12px">
+      <button class="chip-f ${filtroResMat==='Todas'?'on':''}" onclick="filtroResMat='Todas';render()">Todas matérias</button>
+      ${mats.map(m=>`<button class="chip-f ${String(filtroResMat)===String(m.id)?'on':''}" onclick="filtroResMat='${m.id}';render()">${matLabelHTML(m)}</button>`).join('')}
+    </div>
+    ${resHTML}`;
+  }
+};
+
+function render(){
+  applyViewport();
+  const sem=D.semestres.find(s=>s.id===semId)||{nome:semId};
+  $('#app').className='';$('#app').style.paddingTop=0;$('#app').style.textAlign='left';
+  $('#app').innerHTML=`
+    <div class="topbar">
+      <div class="top-left">
+        <button class="menu-open-btn" onclick="toggleSide()" title="Abrir/Fechar menu">☰</button>
+        <div class="search-pill">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input placeholder="Buscar matéria, código, prova ou resumo…" value="${buscaTxt}" oninput="buscaTxt=this.value.toLowerCase();render()">
+        </div>
+      </div>
+      <div class="top-right">
+        <div class="sem-pill">
+          <button onclick="mvSem(-1)">‹</button>
+          <span>${sem.nome}</span>
+          <button onclick="mvSem(1)">›</button>
+        </div>
+        <div class="vp-sw">
+          <button class="${vpMode==='mobile'?'on':''}" onclick="setViewport('mobile')" title="Celular"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="2" width="14" height="20" rx="2"/></svg></button>
+          <button class="${vpMode==='tablet'?'on':''}" onclick="setViewport('tablet')" title="Tablet"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="2" width="16" height="20" rx="2"/></svg></button>
+          <button class="${vpMode==='desktop'?'on':''}" onclick="setViewport('desktop')" title="Notebook"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="2" y1="20" x2="22" y2="20"/></svg></button>
+        </div>
+      </div>
+    </div>
+  `+V[tab]();
+  document.querySelectorAll('.nav-btn[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t==tab));
+  renderSubSemestres();
+}
+
+function mvSem(dir){const idx=D.semestres.findIndex(s=>s.id===semId);if(idx+dir>=0 && idx+dir<D.semestres.length){semId=D.semestres[idx+dir].id;render();}}
+const go=t=>{if(!D)return;toggleRad(false);if(document.body.classList.contains('vp-mobile'))toggleSide(false);tab=t;render();scrollTo(0,0);};
+
+function openDacDetail(tipo){
+  const dac=calcDacPanorama();
+  if(tipo==='ligas'){
+    const ov=document.createElement('div');ov.className='ov';ov.onclick=e=>{if(e.target===ov)ov.remove()};
+    ov.innerHTML=`
+      <div class="sh">
+        <div class="sp">
+          <div><small class="cap">Integralização · ${dac.listaLigas.length} Liga(s)</small><h2 style="margin:2px 0 0">Ligas Acadêmicas Cursadas</h2></div>
+          <button class="sh-close" onclick="this.closest('.ov').remove()">Fechar</button>
+        </div>
+        <div class="list-box" style="margin-top:12px">
+          <ul>
+            ${dac.listaLigas.map(it=>`
+              <li onclick="this.closest('.ov').remove();openMateriaDrawer(${it.m.id})">
+                <div>
+                  <b style="display:flex;align-items:center;gap:6px">${matLabelHTML(it.m)}</b>
+                  <small>Início: ${it.m.semestre_id}${it.m.regras_nota?.continua?(it.m.regras_nota?.encerrada_em?' · Encerrada em '+it.m.regras_nota.encerrada_em:' · Contínua'):''}</small>
+                </div>
+                <span class="tag rs">${it.assistidas}/${it.totalAulas} aula(s)</span>
+              </li>
+            `).join('')||'<p class="mut" style="padding:12px 0;margin:0">Nenhuma liga cadastrada ainda.</p>'}
+          </ul>
+        </div>
+      </div>`;
+    document.body.append(ov);
+    return;
+  }
+
+  const map={
+    obrig:{titulo:'Disciplinas Obrigatórias',lista:dac.listaObrig,faltam:dac.faltamObrig+' créd.'},
+    b1:{titulo:'Eletivas · Bloco 1',lista:dac.listaB1,faltam:dac.faltamB1+' créd.'},
+    b2:{titulo:'Eletivas · Bloco 2 (Enfermagem)',lista:dac.listaB2,faltam:dac.faltamB2+' créd.'},
+    ext:{titulo:'Horas de Extensão (Obrigatórias + Projetos)',lista:dac.listaExt,faltam:dac.faltamExt+'h'}
+  };
+  const info=map[tipo];
+  const ov=document.createElement('div');ov.className='ov';ov.onclick=e=>{if(e.target===ov)ov.remove()};
+  ov.innerHTML=`
+    <div class="sh">
+      <div class="sp">
+        <div><small class="cap">Detalhamento DAC · Faltam ${info.faltam}</small><h2 style="margin:2px 0 0">${info.titulo}</h2></div>
+        <button class="sh-close" onclick="this.closest('.ov').remove()">Fechar</button>
+      </div>
+      <div class="list-box" style="margin-top:12px">
+        <ul>
+          ${info.lista.map(it=>`
+            <li onclick="this.closest('.ov').remove();openMateriaDrawer(${it.m.id})">
+              <div><b style="display:flex;align-items:center;gap:6px">${matLabelHTML(it.m)}</b><small>${it.m.semestre_id} · ${it.m.categoria}</small></div>
+              <span class="tag vd">+ ${it.val}</span>
+            </li>
+          `).join('')||'<p class="mut" style="padding:12px 0;margin:0">Nenhuma disciplina/atividade cadastrada neste bloco ainda.</p>'}
+        </ul>
+      </div>
+    </div>`;
+  document.body.append(ov);
+}
+
+function openDacModal(){
+  const cfg=getDacConfig();
+  const ov=document.createElement('div');ov.className='ov';ov.onclick=e=>{if(e.target===ov)ov.remove()};
+  ov.innerHTML=`
+    <div class="sh">
+      <div class="sp"><div><small class="cap">Catálogo 2027 · Curso 21 AA</small><h2 style="margin:2px 0 0">Configurar Integralização DAC</h2></div><button class="sh-close" onclick="this.closest('.ov').remove()">Fechar</button></div>
+      <div class="mini-box" style="margin-top:12px">
+        <div class="fs-row"><span class="fs-lbl">Ajuste extra Obrigatórias</span><input id="dOb" class="fs-inp" type="number" value="${cfg.obrig_base}"></div>
+        <div class="fs-row"><span class="fs-lbl">Ajuste extra Elet. Bloco 1</span><input id="dB1" class="fs-inp" type="number" value="${cfg.elet_b1_base}"></div>
+        <div class="fs-row"><span class="fs-lbl">Ajuste extra Elet. Bloco 2</span><input id="dB2" class="fs-inp" type="number" value="${cfg.elet_b2_base}"></div>
+        <div class="fs-row"><span class="fs-lbl">Ajuste extra Horas Extensão</span><input id="dEx" class="fs-inp" type="number" value="${cfg.ext_base}"></div>
+      </div>
+      <button class="fs-save" style="width:100%;margin-top:10px" id="dSave">Salvar Panorama DAC</button>
+    </div>`;
+  document.body.append(ov);
+  ov.querySelector('#dSave').onclick=async()=>{
+    const novo={...cfg,obrig_base:+ov.querySelector('#dOb').value||0,elet_b1_base:+ov.querySelector('#dB1').value||0,elet_b2_base:+ov.querySelector('#dB2').value||0,ext_base:+ov.querySelector('#dEx').value||0};
+    try{
+      await ex('fac_config','upsert_config',{chave:'dac_unicamp',valor:JSON.stringify(novo)});
+      ov.remove();
+    }catch(err){er(err);}
+  };
+}
+
+async function toggleEncerrarContinuo(matId){
+  const m=matById(matId);if(!m)return;
+  const reg=m.regras_nota||{};
+  const encerrada=reg.encerrada_em?null:semId;
+  await ex('fac_materias','update',{regras_nota:{...reg,encerrada_em:encerrada}},matId);
+  document.querySelector('.ov')?.remove();
+  openMateriaDrawer(matId);
+}
+
+/* Modal para visualizar a anotação completa da Liga ao clicar */
+function viewNotaLiga(notaId,matId){
+  const n=D.atividades_extras.find(x=>x.id==notaId);if(!n)return;
+  const ov=document.createElement('div');ov.className='ov';ov.onclick=e=>{if(e.target===ov)ov.remove()};
+  ov.innerHTML=`
+    <div class="sh">
+      <div class="sp">
+        <div>
+          <small class="cap">Anotação da Liga · ${dw(n.data)}</small>
+          <h2 style="margin:4px 0 0">${n.titulo}</h2>
+        </div>
+        <div style="display:flex;gap:6px">
+          <button class="sh-close" style="background:var(--lal);color:var(--al)" id="vnDel">Excluir</button>
+          <button class="sh-close" onclick="this.closest('.ov').remove()">Fechar</button>
+        </div>
+      </div>
+      <div class="mini-box nota-render" style="margin-top:14px;background:#FFFDF9;padding:16px 18px;font-size:14px;line-height:1.6">
+        ${n.conteudo||'<span class="mut">Sem conteúdo escrito.</span>'}
+      </div>
+    </div>`;
+  document.body.append(ov);
+  ov.querySelector('#vnDel').onclick=async()=>{
+    if(!confirm('Excluir esta anotação?'))return;
+    await rpc('fac_exec',{tabela:'fac_atividades_extras',acao:'delete',alvo:String(notaId)});
+    await load();
+    ov.remove();
+    document.querySelector('.ov')?.remove();
+    openMateriaDrawer(matId,'notas');
+  };
+}
+
+function openMateriaDrawer(matId,subTab='geral'){
+  const m=matById(matId);if(!m)return;
+  const certs=D.certificados.filter(c=>c.materia_id==m.id);
+  const isCont=!!m.regras_nota?.continua;
+  const isEnc=!!m.regras_nota?.encerrada_em;
+
+  if(m.categoria==='Liga'){
+    const aulas=D.atividades_extras.filter(x=>x.materia_id==m.id && x.tipo_registro==='aula_liga');
+    const notas=D.atividades_extras.filter(x=>x.materia_id==m.id && x.tipo_registro==='nota_liga');
+    const pontos=D.atividades_extras.filter(x=>x.materia_id==m.id && x.tipo_registro==='ponto_horas');
+    const presCount=aulas.filter(x=>x.presente).length;
+    const pctPres=aulas.length?Math.round(presCount/aulas.length*100):100;
+    const mesAtual=today().slice(0,7);
+    const hrsMes=pontos.filter(x=>(x.data||'').startsWith(mesAtual)).reduce((s,x)=>s+ +x.horas,0);
+
+    const ov=document.createElement('div');ov.className='ov';ov.onclick=e=>{if(e.target===ov)ov.remove()};
+    ov.innerHTML=`
+      <div class="sh">
+        <div class="sp">
+          <div>
+            <span class="tag dk">Liga Acadêmica${isCont?(isEnc?' · Encerrada':' · Contínua'):''}</span>
+            <h2 style="margin:6px 0 2px;display:flex;align-items:center;gap:8px">${matLabelHTML(m)}</h2>
+            <small>Presença: ${presCount}/${aulas.length} aulas (${pctPres}% · mín. 75% p/ certificado)${m.meta_horas_mensal>0?' · Meta estágio: '+hrsMes+'/'+m.meta_horas_mensal+'h no mês':''}</small>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">
+            ${isCont?`<button class="sh-close" onclick="toggleEncerrarContinuo(${m.id})">${isEnc?'Reabrir Liga':'Encerrar Liga'}</button>`:''}
+            <button class="sh-close" onclick="this.closest('.ov').remove();editMateria(${m.id})">Editar</button>
+            <button class="sh-close" onclick="this.closest('.ov').remove()">Fechar</button>
+          </div>
+        </div>
+
+        <div class="drawer-tabs">
+          <button class="d-tab ${subTab==='geral'?'on':''}" onclick="this.closest('.ov').remove();openMateriaDrawer(${m.id},'geral')">📅 Aulas & Certificados</button>
+          <button class="d-tab ${subTab==='notas'?'on':''}" onclick="this.closest('.ov').remove();openMateriaDrawer(${m.id},'notas')">📝 Anotações Rápidas</button>
+          <button class="d-tab ${subTab==='estagio'?'on':''}" onclick="this.closest('.ov').remove();openMateriaDrawer(${m.id},'estagio')">🏥 Estágio da Liga</button>
+        </div>
+
+        ${subTab==='geral'?`
+          <div class="sp"><h3 style="font-size:15px">Aulas Avulsas da Liga</h3><button class="ghost" id="btnAddAulaLiga">＋ Aula</button></div>
+          <div class="list-box" style="margin-bottom:14px">
+            <ul>
+              ${aulas.map(a=>`
+                <li>
+                  <div style="display:flex;align-items:center;gap:10px;flex:1" onclick="toggleExtraBool(${a.id},'presente',${!a.presente},${m.id},'geral')">
+                    <div class="chk-box ${a.presente?'on':''}">${a.presente?'✓':''}</div>
+                    <div>
+                      <b>${a.titulo}</b>
+                      <small>${dw(a.data)}${a.hora_inicio?' · '+a.hora_inicio:''} · ${a.presente?'Presente':'Falta'}</small>
+                    </div>
+                  </div>
+                  <div style="display:flex;gap:6px">
+                    ${a.url_certificado?`<a href="${a.url_certificado}" target="_blank" class="ico-pill" style="background:var(--lvd);color:var(--vd);text-decoration:none">Cert. ↗</a>`:''}
+                    <button class="sh-close" onclick="delExtra(${a.id},${m.id},'geral')">✕</button>
+                  </div>
+                </li>
+              `).join('')||'<p class="mut" style="padding:10px 0;margin:0">Nenhuma aula registrada ainda.</p>'}
+            </ul>
+          </div>
+          <div class="sp"><h3 style="font-size:15px">Certificados Gerais / Ligante</h3><button class="ghost" onclick="this.closest('.ov').remove();openCertificadoModal(${m.id})">＋ Anexar</button></div>
+          <div class="list-box"><ul>
+            ${certs.map(c=>`<li><div><b>${c.titulo}</b></div><div style="display:flex;gap:6px"><a href="${c.url_arquivo}" target="_blank" class="ico-pill" style="background:var(--lvd);color:var(--vd);text-decoration:none">Ver ↗</a><button class="sh-close" onclick="delCertificado(${c.id},this)">✕</button></div></li>`).join('')||'<p class="mut" style="padding:10px 0;margin:0">Nenhum certificado anexado.</p>'}
+          </ul></div>
+        `:''}
+
+        ${subTab==='notas'?`
+          <div class="mini-box">
+            <div class="sp" style="gap:8px;margin-bottom:8px;flex-wrap:wrap">
+              <select id="nlAulaSel" class="pill-sel" style="max-width:100%;flex:1">
+                <option value="">Vincular a uma aula da Liga (opcional)…</option>
+                ${aulas.map(a=>`<option value="${a.id}" data-tit="${a.titulo.replace(/"/g,'&quot;')}" data-dt="${a.data||''}">${a.titulo}${a.data?' ('+dw(a.data)+')':''}</option>`).join('')}
+              </select>
+              <input id="nlData" type="date" class="pill-inp" value="${today()}" style="padding:7px 12px;font-size:12px">
+            </div>
+            <input id="nlTit" placeholder="Título da anotação (preenchido ao escolher a aula)" style="width:100%;padding:9px 12px;border-radius:12px;border:1px solid var(--bd);margin-bottom:8px;font:700 13px inherit">
+            <div class="docs-toolbar">
+              <button type="button" class="docs-btn" data-cmd="bold"><b>N</b></button>
+              <button type="button" class="docs-btn" data-cmd="italic"><i>I</i></button>
+              <button type="button" class="docs-btn" data-cmd="insertUnorderedList">• Lista</button>
+            </div>
+            <div id="nlBody" class="docs-editor" contenteditable="true"></div>
+            <button class="fs-save" style="width:100%;padding:11px;font-size:13px;margin-top:8px" id="nlSave">Salvar Anotação</button>
+          </div>
+          <div class="list-box"><ul>
+            ${notas.map(n=>`
+              <li onclick="viewNotaLiga(${n.id},${m.id})">
+                <div>
+                  <b>${n.titulo}</b>
+                  <small>${dw(n.data)}</small>
+                </div>
+                <span class="tag rx">Abrir ↗</span>
+              </li>
+            `).join('')||'<p class="mut" style="padding:10px 0;margin:0">Nenhuma anotação salva ainda.</p>'}
+          </ul></div>
+        `:''}
+
+        ${subTab==='estagio'?`
+          <div class="sp"><h3 style="font-size:15px">Plantões / Estágio da Liga</h3><button class="ghost" id="btnAddPontoLiga">＋ Registrar Horas</button></div>
+          <div class="list-box"><ul>
+            ${pontos.map(pt=>`
+              <li>
+                <div><b>${pt.titulo||'Plantão'}</b><small>${dw(pt.data)}${pt.local?' · '+pt.local:''}</small></div>
+                <div style="display:flex;gap:6px;align-items:center"><span class="tag rx">+ ${pt.horas}h</span><button class="sh-close" onclick="delExtra(${pt.id},${m.id},'estagio')">✕</button></div>
+              </li>
+            `).join('')||'<p class="mut" style="padding:10px 0;margin:0">Nenhuma hora de estágio registrada nesta liga.</p>'}
+          </ul></div>
+        `:''}
+      </div>`;
+    document.body.append(ov);
+
+    if(ov.querySelector('#btnAddAulaLiga'))ov.querySelector('#btnAddAulaLiga').onclick=()=>{ov.remove();openExtraForm(m.id,'aula_liga');};
+    if(ov.querySelector('#btnAddPontoLiga'))ov.querySelector('#btnAddPontoLiga').onclick=()=>{ov.remove();openExtraForm(m.id,'ponto_horas');};
+
+    if(ov.querySelector('#nlAulaSel')){
+      ov.querySelector('#nlAulaSel').onchange=e=>{
+        const opt=e.target.selectedOptions[0];
+        if(opt && opt.value){
+          ov.querySelector('#nlTit').value=opt.dataset.tit||'';
+          if(opt.dataset.dt)ov.querySelector('#nlData').value=opt.dataset.dt;
+        }
+      };
+    }
+
+    ov.querySelectorAll('.docs-btn').forEach(btn=>{
+      btn.onmousedown=e=>{
+        e.preventDefault();
+        const edBox=ov.querySelector('#nlBody');
+        edBox.focus();
+        document.execCommand(btn.dataset.cmd,false,null);
+      };
+    });
+
+    if(ov.querySelector('#nlSave'))ov.querySelector('#nlSave').onclick=async()=>{
+      const tit=ov.querySelector('#nlTit').value.trim();if(!tit)return alert('Selecione uma aula ou digite o título da anotação.');
+      const html=ov.querySelector('#nlBody').innerHTML;
+      const dtVal=ov.querySelector('#nlData').value||today();
+      await rpc('fac_exec',{tabela:'fac_atividades_extras',acao:'insert',dados:{semestre_id:m.semestre_id,materia_id:m.id,tipo_registro:'nota_liga',titulo:tit,conteudo:html,data:dtVal}});
+      await load();ov.remove();openMateriaDrawer(m.id,'notas');
+    };
+    return;
+  }
+
+  if(['Extensão','IC','Estágio'].includes(m.categoria)){
+    const pontos=D.atividades_extras.filter(x=>x.materia_id==m.id && x.tipo_registro==='ponto_horas');
+    const marcos=D.atividades_extras.filter(x=>x.materia_id==m.id && x.tipo_registro==='marco_ic');
+    const hrsFeitas=pontos.reduce((s,x)=>s+ +x.horas,0);
+
+    const ov=document.createElement('div');ov.className='ov';ov.onclick=e=>{if(e.target===ov)ov.remove()};
+    ov.innerHTML=`
+      <div class="sh">
+        <div class="sp">
+          <div>
+            <span class="tag dk">${m.categoria}${isCont?(isEnc?' · Encerrada':' · Contínua'):''}</span>
+            <h2 style="margin:6px 0 2px;display:flex;align-items:center;gap:8px">${matLabelHTML(m)}</h2>
+            <small>${m.professor?'Prof./Orient.: '+m.professor+' · ':''}${m.local?'Local: '+m.local:''}</small>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">
+            ${isCont?`<button class="sh-close" onclick="toggleEncerrarContinuo(${m.id})">${isEnc?'Reabrir':'Encerrar'}</button>`:''}
+            <button class="sh-close" onclick="this.closest('.ov').remove();editMateria(${m.id})">Editar</button>
+            <button class="sh-close" onclick="this.closest('.ov').remove()">Fechar</button>
+          </div>
+        </div>
+
+        ${m.categoria==='IC'?`
+          <div class="pastel-card rx" style="margin:12px 0;padding:14px">
+            <div class="sp"><b>Bolsa: ${m.bolsa||'Não informada'}</b><span class="tag dk">Vigência: ${m.vigencia||'—'}</span></div>
+          </div>
+          <div class="sp"><h3 style="font-size:15px">Reuniões, Relatórios & Congressos</h3><button class="ghost" id="btnAddMarcoIC">＋ Prazo / Reunião</button></div>
+          <div class="list-box" style="margin-bottom:14px"><ul>
+            ${marcos.map(mc=>`
+              <li onclick="toggleExtraBool(${mc.id},'concluido',${!mc.concluido},${m.id},'geral')">
+                <div style="display:flex;align-items:center;gap:10px">
+                  <div class="chk-box ${mc.concluido?'on':''}">${mc.concluido?'✓':''}</div>
+                  <div><b style="${mc.concluido?'text-decoration:line-through;opacity:.6':''}">${mc.titulo}</b><small>${dw(mc.data)}${mc.conteudo?' · '+mc.conteudo:''}</small></div>
+                </div>
+                <button class="sh-close" onclick="event.stopPropagation();delExtra(${mc.id},${m.id},'geral')">✕</button>
+              </li>
+            `).join('')||'<p class="mut" style="padding:10px 0;margin:0">Nenhum prazo ou reunião cadastrado.</p>'}
+          </ul></div>
+        `:''}
+
+        ${m.categoria==='Estágio'?`
+          <div class="pastel-card az" style="margin:12px 0;padding:14px">
+            <div class="sp"><b>Diário de Ponto: ${hrsFeitas}h cumpridas</b><span class="tag dk">Meta: ${m.meta_horas||0}h</span></div>
+          </div>
+          <div class="sp"><h3 style="font-size:15px">Registros de Campo / Plantão</h3><button class="ghost" id="btnAddPontoEst">＋ Bater Ponto</button></div>
+          <div class="list-box" style="margin-bottom:14px"><ul>
+            ${pontos.map(pt=>`
+              <li>
+                <div><b>${pt.titulo||'Dia de estágio'}</b><small>${dw(pt.data)}${pt.local?' · Setor: '+pt.local:''}${pt.conteudo?' · Preceptor: '+pt.conteudo:''}</small></div>
+                <div style="display:flex;gap:6px;align-items:center"><span class="tag vd">+ ${pt.horas}h</span><button class="sh-close" onclick="delExtra(${pt.id},${m.id},'geral')">✕</button></div>
+              </li>
+            `).join('')||'<p class="mut" style="padding:10px 0;margin:0">Nenhum dia de estágio registrado ainda.</p>'}
+          </ul></div>
+        `:''}
+
+        ${m.categoria==='Extensão'?`
+          <div class="pastel-card vd" style="margin:12px 0;padding:14px">
+            <b>Carga horária contabilizada na DAC: ${m.meta_horas||0} horas</b>
+          </div>
+        `:''}
+
+        <div class="sp"><h3 style="font-size:15px">Certificados Anexados</h3><button class="ghost" onclick="this.closest('.ov').remove();openCertificadoModal(${m.id})">＋ Anexar</button></div>
+        <div class="list-box"><ul>
+          ${certs.map(c=>`<li><div><b>${c.titulo}</b></div><div style="display:flex;gap:6px"><a href="${c.url_arquivo}" target="_blank" class="ico-pill" style="background:var(--lvd);color:var(--vd);text-decoration:none">Ver ↗</a><button class="sh-close" onclick="delCertificado(${c.id},this)">✕</button></div></li>`).join('')||'<p class="mut" style="padding:10px 0;margin:0">Nenhum certificado anexado.</p>'}
+        </ul></div>
+      </div>`;
+    document.body.append(ov);
+    if(ov.querySelector('#btnAddMarcoIC'))ov.querySelector('#btnAddMarcoIC').onclick=()=>{ov.remove();openExtraForm(m.id,'marco_ic');};
+    if(ov.querySelector('#btnAddPontoEst'))ov.querySelector('#btnAddPontoEst').onclick=()=>{ov.remove();openExtraForm(m.id,'ponto_horas');};
+    return;
+  }
+
+  const fl=calcFaltasMat(m);
+  const md=calcMediaMat(m);
+  const avs=D.avaliacoes.filter(a=>a.materia_id==m.id).sort((a,b)=>a.data_entrega.localeCompare(b.data_entrega));
+  const res=D.resumos.filter(r=>r.materia_id==m.id);
+
+  const ov=document.createElement('div');ov.className='ov';ov.onclick=e=>{if(e.target===ov)ov.remove()};
+  ov.innerHTML=`
+    <div class="sh">
+      <div class="sp">
+        <div>
+          <span class="tag dk">${m.categoria}</span>
+          <h2 style="margin:6px 0 2px;display:flex;align-items:center;gap:8px">${matLabelHTML(m)}</h2>
+          <small>${m.creditos} créditos (${fl.chTotal}h) · Presença mín. ${m.presenca_min}%${m.horas_extensao?' · '+m.horas_extensao+'h extensão':''}</small>
+        </div>
+        <div style="display:flex;gap:6px">
+          <button class="sh-close" onclick="this.closest('.ov').remove();editMateria(${m.id})">Editar</button>
+          <button class="sh-close" onclick="this.closest('.ov').remove()">Fechar</button>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0">
+        <div class="pastel-card ${md.status==='Aprovado'||(!md.isParcial&&md.mediaFinal!=null&&md.mediaFinal>=5)?'vd':'am'}" style="padding:14px">
+          <small class="cap">${md.status}</small>
+          <div class="num" style="margin-top:4px">${m.regras_nota?.apenas_aprovacao?'Aprovado':(md.mediaFinal!=null?md.mediaFinal.toFixed(2):'—')}</div>
+          <small>${md.detalhes.map(d=>d.nome+': '+d.media.toFixed(2)).join(' · ')||'Média mín. 5,0'}</small>
+        </div>
+        <div class="pastel-card ${fl.pctUsada>=85?'al':'az'}" style="padding:14px">
+          <small class="cap">Faltas (${fl.pctTotalCh}% da CH)</small>
+          <div class="num" style="margin-top:4px">Restam ${fl.diasRestantes} dia(s)</div>
+          <small>${fl.horasFaltadas}h de ${fl.maxHoras}h permitidas</small>
+        </div>
+      </div>
+
+      ${(!m.regras_nota?.apenas_aprovacao && !md.isParcial && md.media!=null && md.media<5 && md.status!=='Reprovado (mín. 5,0 na prática)')?`
+        <div class="mini-box sp">
+          <div><b>Nota do Exame Final</b><small>Média semestral: ${md.media.toFixed(2)}</small></div>
+          <div style="display:flex;gap:6px;align-items:center">
+            <input id="exInp" type="number" step="0.1" min="0" max="10" value="${m.nota_exame??''}" placeholder="0 a 10" style="width:74px;padding:8px;border-radius:10px;border:1px solid var(--bd);font:700 13px inherit">
+            <button class="fs-pill" style="font-size:11px;padding:8px 12px" onclick="salvarExame(${m.id},this)">Salvar</button>
+          </div>
+        </div>
+      `:''}
+
+      <div class="sp" style="margin-top:16px">
+        <h3 style="font-size:15px">Provas, Trabalhos & Notas</h3>
+        <button class="ghost" onclick="this.closest('.ov').remove();openLauncher('avaliacao',{materiaId:${m.id},targetSem:'${m.semestre_id}'})">＋ Adicionar</button>
+      </div>
+      <div class="list-box" style="margin-bottom:14px">
+        <ul>
+          ${avs.map(a=>`
+            <li onclick="this.closest('.ov').remove();editAvaliacao(${a.id})">
+              <div><b>${a.titulo}</b><small>${dw(a.data_entrega)} · <span class="tag ${tipoTagClass(a.tipo)}">${a.tipo}</span>${a.nome_grupo?' · Grupo: '+a.nome_grupo:''}</small></div>
+              <div>${a.nota!=null&&a.nota!==''?`<span class="tag ${+a.nota>=5?'vd':'al'}">Nota ${(+a.nota).toFixed(2)}</span>`:'<span class="tag am">Lançar nota (0)</span>'}</div>
+            </li>
+          `).join('')||'<p class="mut" style="padding:10px 0;margin:0">Nenhuma avaliação vinculada.</p>'}
+        </ul>
+      </div>
+
+      <div class="sp">
+        <h3 style="font-size:15px">Resumos (Google Docs)</h3>
+        <button class="ghost" onclick="this.closest('.ov').remove();openLauncher('resumo',{materiaId:${m.id},targetSem:'${m.semestre_id}'})">＋ Resumo</button>
+      </div>
+      <div class="list-box" style="margin-bottom:14px">
+        <ul>
+          ${res.map(r=>{
+            const stCls=r.status==='Revisado'?'vd':r.status==='Pronto'?'az':'am';
+            return`
+            <li onclick="this.closest('.ov').remove();editResumo(${r.id})">
+              <div><b>${r.titulo}</b><span class="tag ${stCls}">${r.status}</span></div>
+              <a href="${r.link_docs}" target="_blank" onclick="event.stopPropagation()" class="ico-pill" style="background:var(--lrx);color:var(--rx);text-decoration:none">Docs ↗</a>
+            </li>`;
+          }).join('')||'<p class="mut" style="padding:10px 0;margin:0">Nenhum resumo vinculado.</p>'}
+        </ul>
+      </div>
+
+      <div class="sp">
+        <h3 style="font-size:15px">Certificados Anexados</h3>
+        <button class="ghost" onclick="this.closest('.ov').remove();openCertificadoModal(${m.id})">＋ Anexar</button>
+      </div>
+      <div class="list-box">
+        <ul>
+          ${certs.map(c=>`
+            <li>
+              <div><b>${c.titulo}</b><small>${c.horas?c.horas+'h · ':''}${c.tipo_arquivo==='upload'?'Arquivo PDF/Img':'Link Drive'}</small></div>
+              <div style="display:flex;gap:6px">
+                <a href="${c.url_arquivo}" target="_blank" class="ico-pill" style="background:var(--lvd);color:var(--vd);text-decoration:none">Ver ↗</a>
+                <button class="sh-close" onclick="delCertificado(${c.id},this)">✕</button>
+              </div>
+            </li>
+          `).join('')||'<p class="mut" style="padding:10px 0;margin:0">Nenhum certificado anexado.</p>'}
+        </ul>
+      </div>
+    </div>`;
+  document.body.append(ov);
+}
+
+function openExtraForm(matId,tipo){
+  const m=matById(matId);
+  const targetSem=m?m.semestre_id:semId;
+  const titMap={aula_liga:'Nova Aula da Liga',ponto_horas:'Registrar Horas / Plantão',marco_ic:'Prazo ou Reunião de IC'};
+  const ov=document.createElement('div');ov.className='fs-ov';ov.style.setProperty('--th-l','#ECE4FA');
+  ov.innerHTML=`
+    <div class="fs-top">
+      <div class="fs-bar"><button class="fs-cancel" id="exCl">Cancelar</button><span class="fs-pill">${titMap[tipo]}</span></div>
+      <input id="exTit" class="fs-title-inp" placeholder="${tipo==='aula_liga'?'Tema da aula':tipo==='marco_ic'?'Ex: Entrega Relatório Parcial PIBIC':'Ex: Plantão Enfermaria / UBS'}">
+    </div>
+    <div class="fs-sheet">
+      <div class="fs-row"><span class="fs-lbl">Data</span><input id="exData" class="fs-inp" type="date" value="${today()}"></div>
+      ${tipo==='aula_liga'?`
+        <div class="fs-row"><span class="fs-lbl">Horário</span><input id="exHora" class="fs-inp" type="time" value="18:30"></div>
+        <div class="fs-row"><span class="fs-lbl">Compareceu?</span><input id="exPres" type="checkbox" checked style="width:22px;height:22px"></div>
+        <div class="fs-row"><span class="fs-lbl">Link Certificado (opc.)</span><input id="exCert" class="fs-inp" type="url" placeholder="https://..."></div>
+      `:''}
+      ${tipo==='ponto_horas'?`
+        <div class="fs-row"><span class="fs-lbl">Horas cumpridas</span><input id="exHrs" class="fs-inp" type="number" step="0.5" value="4"></div>
+        <div class="fs-row"><span class="fs-lbl">Local / Setor</span><input id="exLoc" class="fs-inp" placeholder="Ex: HC - Enfermaria"></div>
+        <div class="fs-row"><span class="fs-lbl">Preceptor (opc.)</span><input id="exObs" class="fs-inp" placeholder="Nome do preceptor"></div>
+      `:''}
+      ${tipo==='marco_ic'?`
+        <div class="fs-row"><span class="fs-lbl">Observação</span><input id="exObs" class="fs-inp" placeholder="Ex: Enviar para orientador antes"></div>
+      `:''}
+    </div>
+    <div class="fs-foot"><button class="fs-save" id="exSv">Salvar</button></div>`;
+  document.body.append(ov);
+  ov.querySelector('#exCl').onclick=()=>{ov.remove();openMateriaDrawer(matId);};
+  ov.querySelector('#exSv').onclick=async()=>{
+    const titulo=ov.querySelector('#exTit').value.trim();if(!titulo)return alert('Preencha o título.');
+    const dados={
+      semestre_id:targetSem,materia_id:matId,tipo_registro:tipo,titulo,
+      data:ov.querySelector('#exData').value,
+      hora_inicio:ov.querySelector('#exHora')?.value||null,
+      presente:ov.querySelector('#exPres')?ov.querySelector('#exPres').checked:true,
+      url_certificado:ov.querySelector('#exCert')?.value.trim()||null,
+      horas:ov.querySelector('#exHrs')?+ov.querySelector('#exHrs').value:0,
+      local:ov.querySelector('#exLoc')?.value.trim()||null,
+      conteudo:ov.querySelector('#exObs')?.value.trim()||null
+    };
+    await rpc('fac_exec',{tabela:'fac_atividades_extras',acao:'insert',dados});
+    await load();ov.remove();openMateriaDrawer(matId);
+  };
+}
+async function toggleExtraBool(id,campo,val,matId,subTab){
+  await rpc('fac_exec',{tabela:'fac_atividades_extras',acao:'update',dados:{[campo]:val},alvo:String(id)});
+  await load();document.querySelector('.ov')?.remove();openMateriaDrawer(matId,subTab);
+}
+async function delExtra(id,matId,subTab){
+  if(!confirm('Excluir registro?'))return;
+  await rpc('fac_exec',{tabela:'fac_atividades_extras',acao:'delete',alvo:String(id)});
+  await load();document.querySelector('.ov')?.remove();openMateriaDrawer(matId,subTab);
+}
+
+async function salvarExame(matId,btn){
+  const val=btn.parentElement.querySelector('#exInp').value;
+  try{
+    await ex('fac_materias','update',{nota_exame:val!==''?+val:null},matId);
+    btn.closest('.ov').remove();openMateriaDrawer(matId);
+  }catch(err){er(err);}
+}
+
+function openCertificadoModal(matId){
+  const m=matById(matId);
+  const ov=document.createElement('div');ov.className='fs-ov';ov.style.setProperty('--th-l','#DCF2E6');
+  ov.innerHTML=`
+    <div class="fs-top">
+      <div class="fs-bar"><button class="fs-cancel" id="cClose">Cancelar</button><span class="fs-pill">Certificado</span></div>
+      <input id="cTit" class="fs-title-inp" placeholder="Nome do certificado (ex: Liga de Trauma)">
+    </div>
+    <div class="fs-sheet">
+      <div class="fs-row"><span class="fs-lbl">Carga horária (h)</span><input id="cHoras" class="fs-inp" type="number" step="0.5" placeholder="Opcional"></div>
+      <div class="fs-row"><span class="fs-lbl">Tipo de anexo</span>
+        <select id="cTipo" class="fs-sel"><option value="upload">Enviar arquivo (PDF ou Foto)</option><option value="link">Colar link do Google Drive</option></select>
+      </div>
+      <div class="fs-row" id="cFileRow"><span class="fs-lbl">Arquivo</span><input id="cFile" type="file" accept=".pdf,image/*" style="flex:1;font-size:13px"></div>
+      <div class="fs-row" id="cLinkRow" style="display:none"><span class="fs-lbl">Link Drive</span><input id="cUrl" class="fs-inp" type="url" placeholder="https://drive.google.com/..."></div>
+    </div>
+    <div class="fs-foot"><button class="fs-save" id="cSave">Salvar Certificado</button></div>`;
+  document.body.append(ov);
+  ov.querySelector('#cClose').onclick=()=>ov.remove();
+  ov.querySelector('#cTipo').onchange=e=>{const up=e.target.value==='upload';ov.querySelector('#cFileRow').style.display=up?'flex':'none';ov.querySelector('#cLinkRow').style.display=up?'none':'flex';};
+  ov.querySelector('#cSave').onclick=async()=>{
+    const tit=ov.querySelector('#cTit').value.trim();if(!tit)return alert('Digite o nome.');
+    const tipo=ov.querySelector('#cTipo').value,horas=ov.querySelector('#cHoras').value?+ov.querySelector('#cHoras').value:null;
+    const btn=ov.querySelector('#cSave');btn.disabled=true;btn.textContent='Enviando…';
+    try{
+      let url='';
+      if(tipo==='upload'){
+        const file=ov.querySelector('#cFile').files[0];if(!file)throw new Error('Selecione um arquivo.');
+        const cfg=JSON.parse(localStorage.c||'{}'),fname=Date.now()+'_'+file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
+        const upRes=await fetch(`${cfg.u}/storage/v1/object/certificados/${fname}`,{method:'POST',headers:{apikey:cfg.k,Authorization:'Bearer '+cfg.k,'Content-Type':file.type||'application/octet-stream'},body:file});
+        if(!upRes.ok)throw new Error('Falha no upload.');
+        url=`${cfg.u}/storage/v1/object/public/certificados/${fname}`;
+      }else{url=ov.querySelector('#cUrl').value.trim();if(!url)throw new Error('Cole o link.');}
+      await ex('fac_certificados','insert',{semestre_id:m?m.semestre_id:semId,materia_id:matId,titulo:tit,horas,url_arquivo:url,tipo_arquivo:tipo});
+      ov.remove();openMateriaDrawer(matId);
+    }catch(e){btn.disabled=false;btn.textContent='Salvar Certificado';er(e);}
+  };
+}
+async function delCertificado(id,btn){if(!confirm('Remover certificado?'))return;const ov=btn.closest('.ov');await ex('fac_certificados','delete',null,id);if(ov)ov.remove();}
+
+function openHorarioModal(editObj=null){
+  const mats=D.materias.filter(m=>m.semestre_id===semId);
+  const ov=document.createElement('div');ov.className='fs-ov';ov.style.setProperty('--th-l','#DCEEF8');
+  ov.innerHTML=`
+    <div class="fs-top">
+      <div class="fs-bar"><button class="fs-cancel" id="hClose">Cancelar</button><span class="fs-pill">${editObj?'Editar Horário':'Novo Horário'}</span></div>
+      <div style="margin-top:16px;font-weight:800;font-size:22px">Bloco de Aula / Atividade</div>
+    </div>
+    <div class="fs-sheet">
+      <div class="fs-row"><span class="fs-lbl">Matéria</span>
+        <select id="hMat" class="fs-sel"><option value="">Atividade livre</option>${mats.map(m=>`<option value="${m.id}" ${editObj&&editObj.materia_id==m.id?'selected':''}>${matLabel(m)}</option>`).join('')}</select>
+      </div>
+      <div class="fs-row" id="hLivreRow" style="display:${editObj&&editObj.materia_id?'none':'flex'}"><span class="fs-lbl">Nome livre</span><input id="hLivre" class="fs-inp" placeholder="Ex: Almoço" value="${editObj?.titulo_livre||''}"></div>
+      <div class="fs-row"><span class="fs-lbl">Dia da semana</span><select id="hDia" class="fs-sel">${[1,2,3,4,5,6].map(d=>`<option value="${d}" ${(editObj?editObj.dia_semana:diaSel)==d?'selected':''}>${DIAS[d]}</option>`).join('')}</select></div>
+      <div class="fs-row"><span class="fs-lbl">Início</span><input id="hIni" class="fs-inp" type="time" value="${editObj?.hora_inicio||'08:00'}"></div>
+      <div class="fs-row"><span class="fs-lbl">Término</span><input id="hFim" class="fs-inp" type="time" value="${editObj?.hora_fim||'12:00'}"></div>
+    </div>
+    <div class="fs-foot">${editObj?'<button class="fs-del" id="hDel">Excluir</button>':''}<button class="fs-save" id="hSave">Salvar Horário</button></div>`;
+  document.body.append(ov);
+  ov.querySelector('#hClose').onclick=()=>ov.remove();
+  ov.querySelector('#hMat').onchange=e=>{ov.querySelector('#hLivreRow').style.display=e.target.value?'none':'flex';};
+  if(editObj)ov.querySelector('#hDel').onclick=async()=>{if(confirm('Excluir?')){await ex('fac_horarios','delete',null,editObj.id);ov.remove();}};
+  ov.querySelector('#hSave').onclick=async()=>{
+    const mid=ov.querySelector('#hMat').value?+ov.querySelector('#hMat').value:null;
+    try{
+      await ex('fac_horarios',editObj?'update':'insert',{semestre_id:semId,materia_id:mid,titulo_livre:mid?null:(ov.querySelector('#hLivre').value.trim()||'Atividade'),dia_semana:+ov.querySelector('#hDia').value,hora_inicio:ov.querySelector('#hIni').value,hora_fim:ov.querySelector('#hFim').value},editObj?.id);
+      ov.remove();
+    }catch(err){er(err);}
+  };
+}
+const editHorario=id=>openHorarioModal(D.horarios.find(h=>h.id==id));
+
+function downloadICS(filename,events){
+  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Enfermagem Unicamp//PT-BR'];
+  events.forEach(ev=>{
+    const dt=ev.date.replace(/-/g,'');
+    lines.push('BEGIN:VEVENT','UID:'+Date.now()+'_'+Math.random().toString(36).slice(2)+'@enfermagem','DTSTART;VALUE=DATE:'+dt,'SUMMARY:'+ev.title,'DESCRIPTION:'+(ev.desc||''),'BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:Lembrete Enfermagem','END:VALARM','END:VEVENT');
+  });
+  lines.push('END:VCALENDAR');
+  const blob=new Blob([lines.join('\r\n')],{type:'text/calendar;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;a.click();
+}
+
+function exportarAvaliacaoIOS(a){
+  const m=matById(a.materia_id);
+  downloadICS('atividade-enfermagem.ics',[{date:a.data_entrega,title:`${a.tipo}: ${a.titulo}${m?' ('+matLabel(m)+')':''}`,desc:a.local_pratica?'Local: '+a.local_pratica:''}]);
+}
+
+function exportarSemanaIOS(){
+  const avs=D.avaliacoes.filter(a=>a.semestre_id===semId && !a.concluido && diffDays(a.data_entrega)>=0 && diffDays(a.data_entrega)<=15);
+  const evs=avs.map(a=>({date:a.data_entrega,title:`${a.tipo}: ${a.titulo} (${matLabel(matById(a.materia_id))})`}));
+  D.lembretes.filter(l=>!l.concluido && l.data_limite).forEach(l=>evs.push({date:l.data_limite,title:l.titulo}));
+  if(!evs.length)return alert('Nenhuma entrega ou lembrete nos próximos 15 dias para exportar.');
+  downloadICS('lembretes-semana-enfermagem.ics',evs);
+}
+
+function titleCaseDisciplina(str){
+  const mins=new Set(['de','da','do','das','dos','à','a','e','em','com','para','por','no','na']);
+  return str.toLowerCase().split(/\s+/).map((w,i)=>{
+    if(/^(i|ii|iii|iv|v|vi)$/.test(w))return w.toUpperCase();
+    if(i>0 && mins.has(w))return w;
+    return w.charAt(0).toUpperCase()+w.slice(1);
+  }).join(' ');
+}
+
+function parseSyllabusText(raw){
+  const text=raw.replace(/\s+/g,' ');
+
+  let codigo='';
+  const codExplicit=text.match(/C[ÓO]DIGO\s*[:\-]\s*([A-Z]{2,3}\s?-?\s?\d{3})/i);
+  if(codExplicit)codigo=codExplicit[1].replace(/[\s-]/g,'').toUpperCase();
+  else{
+    const allCodes=[...text.matchAll(/\b([A-Z]{2,3}\s?-?\s?\d{3})\b/g)].map(m=>m[1].replace(/[\s-]/g,'').toUpperCase());
+    const idxPre=text.search(/PR[ÉE]-REQUISITO/i);
+    codigo=allCodes.find(c=>idxPre===-1 || text.indexOf(c)<idxPre)||allCodes[0]||'';
+  }
+
+  let nome='';
+  const nomeUnicamp=text.match(/\bNOME\s*[:\-]\s*(.+?)(?=\s+(?:OF\s*:|T\s*:|C\s*:|FM\s*:|PR[ÉE]-REQUISITO|EMENTA|CR[ÉE]DITOS)\b)/i);
+  if(nomeUnicamp){
+    nome=titleCaseDisciplina(nomeUnicamp[1].trim());
+  }else if(codigo){
+    const codPattern=codigo.slice(0,2)+'[-\\s]?'+codigo.slice(2);
+    const codAfter=text.match(new RegExp(codPattern+'\\s*[-–:]\\s*([A-ZÁÉÍÓÚÂÊÔÃÕÇ\\s]{3,65}?)(?=\\s+(?:2º|1º|Per[ií]odo|Agosto|Mar[cç]o|Docentes|Ter[cç]a|Quarta|Quinta|Sexta|Hor[aá]rio|Ementa|Objetivos))','i'));
+    if(codAfter)nome=titleCaseDisciplina(codAfter[1].trim());
+  }
+
+  let creditos=4;
+  const credUnicamp=text.match(/\bC\s*:\s*0?(\d{1,2})\b/i);
+  const credExt=text.match(/(\d{1,2})\s*cr[eé]ditos?/i);
+  if(credUnicamp)creditos=+credUnicamp[1];
+  else if(credExt)creditos=+credExt[1];
+
+  const pres85=/(?:FM\s*:\s*85\s*%|85\s*%\s*de\s*frequ[eê]ncia|frequ[eê]ncia\s*(?:m[ií]nima)?\s*(?:de\s*)?85\s*%)/i.test(text);
+  const presenca_min=pres85?85:75;
+
+  const horarios=[];
+  const diasMap=[
+    {re:/segundas?(?:-feiras?)?/i,d:1},
+    {re:/ter[cç]as?(?:-feiras?)?/i,d:2},
+    {re:/quartas?(?:-feiras?)?/i,d:3},
+    {re:/quintas?(?:-feiras?)?/i,d:4},
+    {re:/sextas?(?:-feiras?)?/i,d:5},
+    {re:/s[aá]bados?/i,d:6}
+  ];
+  const headerSlice=text.slice(0,1400);
+  const pairRegex=/(segundas?(?:-feiras?)?|ter[cç]as?(?:-feiras?)?|quartas?(?:-feiras?)?|quintas?(?:-feiras?)?|sextas?(?:-feiras?)?|s[aá]bados?)[^.;\n]{0,35}?(\d{1,2})\s*(?:[:h]\s*(\d{2}))?\s*h?\s*(?:[àa]s|-|–)\s*(\d{1,2})\s*(?:[:h]\s*(\d{2}))?/gi;
+  let pmDia;
+  while((pmDia=pairRegex.exec(headerSlice))!==null){
+    const dm=diasMap.find(x=>x.re.test(pmDia[1]));
+    if(dm){
+      const ini=p(pmDia[2])+':'+(pmDia[3]||'00');
+      const fim=p(pmDia[4])+':'+(pmDia[5]||'00');
+      if(!horarios.some(h=>h.dia_semana===dm.d))horarios.push({dia_semana:dm.d,hora_inicio:ini,hora_fim:fim});
+    }
+  }
+
+  const secAvMatch=text.match(/(?:IV\s*[-–]\s*AVALIA[CÇ][ÃA]O|4\s*[-–]\s*AVALIA[CÇ][ÃA]O|Avalia[cç][aã]o\s*:|Crit[eé]rios\s+de\s+Avalia[cç][aã]o)\s*([\s\S]+?)(?=\b(?:V\s*[-–]|5\s*[-–]|CL[ÁA]USULA|FREQU[ÊE]NCIA|BIBLIOGRAFIA|CRONOGRAMA)\b)/i);
+  const avTxt=(secAvMatch?secAvMatch[1]:text).replace(/\s+/g,' ');
+
+  const grupos=[];
+  const seenG=new Set();
+
+  const blocoRegexA=/([A-ZÁÉÍÓÚÂÊÔÃÕÇ][A-Za-zÁÉÍÓÚÂÊÔÃÕÇáéíóúâêôãõç\s]{3,55}?)\s*\(\s*(?:([A-Z]{1,4})\s*[-–—]\s*)?Peso\s*(\d+(?:[.,]\d+)?)\s*\)/gi;
+  let bm;
+  while((bm=blocoRegexA.exec(avTxt))!==null){
+    let tituloBloco=bm[1].replace(/^(?:.*\b[a-d]\)\s*)/i,'').replace(/\s+/g,' ').trim();
+    const sigla=bm[2]?bm[2].trim():'';
+    const pesoVal=parseFloat(bm[3].replace(',','.'));
+    const labelFinal=sigla?`${tituloBloco} (${sigla})`:tituloBloco;
+    if(pesoVal>0 && !seenG.has(labelFinal.toLowerCase())){
+      seenG.add(labelFinal.toLowerCase());
+      const min5Cond=sigla?new RegExp(`(?:Nota\\s+${sigla}|${sigla})\\s*(?:inferior\\s+a\\s+(?:cinco|5)|<\\s*5)`,'i').test(avTxt):false;
+      grupos.push({id:'g'+(grupos.length+1),nome:labelFinal,peso:pesoVal,tipo_calc:'simples',min5:min5Cond});
+    }
+  }
+
+  if(!grupos.length){
+    const pesoB=/([A-Za-zÁÉÍÓÚÂÊÔÃÕÇáéíóúâêôãõç\s]{3,42}?\([A-Za-z]{2,4}\))[\s\S]{0,75}?peso\s*(\d+(?:[.,]\d+)?)/gi;
+    let mB;
+    while((mB=pesoB.exec(avTxt))!==null){
+      let gNome=titleCaseDisciplina(mB[1].replace(/^(?:.*(?:m[eé]dia\s+(?:das|dos|de)\s+|enquanto\s+a\s+|e\s+o\s+))/i,'').trim());
+      const gPeso=parseFloat(mB[2].replace(',','.'));
+      if(gPeso>0 && !seenG.has(gNome.toLowerCase())){
+        seenG.add(gNome.toLowerCase());
+        grupos.push({id:'g'+(grupos.length+1),nome:gNome,peso:gPeso,tipo_calc:'simples',min5:false});
+      }
+    }
+  }
+
+  if(!grupos.length){
+    grupos.push({id:'g1',nome:'Avaliação Teórica',peso:1,tipo_calc:'simples',min5:false});
+  }
+
+  const exame_modo=/(?:nota\s+do\s+exame\s+ser[aá]|conceito\s+final\s+ser[aá]\s+a\s+nota\s+obtida\s+no\s+exame|substitui|demais\s+notas\s+computadas\s+anteriormente\s+na\s+m[eé]dia\s+n[aã]o\s+ser[aã]o\s+consideradas)/i.test(avTxt)
+    ? 'substitui'
+    : 'media2';
+
+  const anoMatch=text.match(/(?:ANO\s+ACAD[ÊE]MICO|Semestre\s+de|Agosto\s+de|Mar[cç]o\s+de)\s*(20\d{2})/i);
+  const anoRef=anoMatch?anoMatch[1]:String(new Date().getFullYear());
+  const cronIdx=raw.search(/\bCRONOGRAMA\b/i);
+  const cronRaw=cronIdx!==-1?raw.slice(cronIdx):raw;
+
+  const avaliacoes=[];
+  const chunks=cronRaw.split(/(?=\b\d{1,2}\/\d{1,2}(?:\/\d{2,4})?\b)/);
+  for(const ch of chunks){
+    const mDate=ch.match(/^(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?\s*[-–:]?\s*([\s\S]+)/);
+    if(!mDate)continue;
+    const dia=p(mDate[1]),mes=p(mDate[2]);
+    if(+mes<1 || +mes>12 || +dia<1 || +dia>31)continue;
+    const ano=mDate[3]?(mDate[3].length===2?'20'+mDate[3]:mDate[3]):anoRef;
+
+    if(/semana\s+de\s+estudos|feriado|n[aã]o\s+haver[aá]\s+aula|revis[aã]o\s+(?:da|de)\s+prova/i.test(ch))continue;
+
+    let desc=mDate[4]
+      .replace(/\b\d{1,2}[:h]\d{2}h?\s*(?:[-–àa]+\s*\d{1,2}[:h]\d{2}h?)?/gi,' ')
+      .replace(/\b(?:Sala\s+EN\d*|Laborat[oó]rios?\s+de\s+enfermagem|Hospital\s+de\s+Cl[ií]nicas\s+e\s+CAISM|Arenas\/FCM|FEnf)\b/gi,' ')
+      .replace(/\b(?:Profa?s?\.?|Dra?s?\.?|Todas|Todos|PED|P[óo]s-doc|Fabio|Bruno|Liana|Everardo|Marcos|Helena|Ana\s+Clara|K[êe]nia|Gabriela|Dora)[\s\S]*$/i,' ')
+      .replace(/\s+/g,' ')
+      .trim();
+
+    if(desc.length<3)continue;
+    if(/\(te[oó]ric[oa]\)/i.test(desc) && !/avalia[cç][aã]o\s+te[oó]rica|prova/i.test(desc))continue;
+
+    const isAvaliativo=/(?:atividade\s+pr[aá]tica|avalia[cç][aã]o\s+(?:te[oó]rica|pr[aá]tica|de\s+relat[oó]rio|bloco|do\s+bloco|do\s+abdome)|simula[cç][aã]o|prova|exame\s+final|teste\s+de\s+progresso|semin[aá]rio|estudo\s+dirigido|trabalho\s+colaborativo|atividade\s+avaliativa|entrega|\bp1\b|\bp2\b|\bp3\b|\bp4\b|\bpp1\b|\bpp2\b|\bpp3\b|\bat1\b|\bat2\b)/i.test(desc);
+    if(!isAvaliativo)continue;
+
+    let tipo='Prova';
+    let local_pratica=null;
+    if(/atividade\s+pr[aá]tica|avalia[cç][aã]o\s+(?:pr[aá]tica|do\s+abdome)|simula[cç][aã]o|\(pr[aá]tica/i.test(desc)){
+      tipo='Prática';
+      local_pratica=/hospital\s+de\s+cl[ií]nicas|caism/i.test(ch)?'HC/Caism':'Laboratório';
+    }else if(/avalia[cç][aã]o\s+de\s+relat[oó]rio|estudo\s+dirigido/i.test(desc)){
+      tipo='Estudo Dirigido';
+    }else if(/semin[aá]rio|apresenta[cç][aã]o/i.test(desc)){
+      tipo='Apresentação';
+    }else if(/trabalho/i.test(desc)){
+      tipo='Trabalho em grupo';
+    }
+
+    let grupo_id=grupos[0]?.id||null;
+    if(/at1|at2|avalia[cç][aã]o\s+te[oó]rica|pp1|pp2|pp3/i.test(desc)){
+      const gAt=grupos.find(g=>/\(AT\)|\(PP\)|te[oó]rica/i.test(g.nome));
+      if(gAt)grupo_id=gAt.id;
+    }else if(/relat[oó]rio/i.test(desc)){
+      const gR=grupos.find(g=>/\(R\)|relat[oó]rio/i.test(g.nome));
+      if(gR)grupo_id=gR.id;
+    }else if(/simula[cç][aã]o|avalia[cç][aã]o\s+pr[aá]tica|avalia[cç][aã]o\s+do\s+abdome/i.test(desc)){
+      const gAp=grupos.find(g=>/\(AP\)|pr[aá]tica/i.test(g.nome));
+      if(gAp)grupo_id=gAp.id;
+    }else if(/atividade\s+pr[aá]tica/i.test(desc)){
+      const gAc=grupos.find(g=>/\(AC\)|campo/i.test(g.nome));
+      if(gAc)grupo_id=gAc.id;
+    }else if(/trabalho\s+colaborativo/i.test(desc)){
+      const gTc=grupos.find(g=>/\(TC\)|colaborativo/i.test(g.nome));
+      if(gTc)grupo_id=gTc.id;
+    }
+
+    avaliacoes.push({
+      titulo:desc.replace(/[.\s-]+$/,'').slice(0,75),
+      data:`${ano}-${mes}-${dia}`,
+      tipo,
+      local_pratica,
+      grupo_id
+    });
+  }
+
+  return{codigo,nome,creditos,presenca_min,horarios,grupos,exame_modo,avaliacoes};
+}
+
+async function extractPdfText(file){
+  if(!window.pdfjsLib)throw new Error('Biblioteca PDF ainda carregando. Tente novamente em 2 segundos.');
+  const buf=await file.arrayBuffer();
+  const pdf=await pdfjsLib.getDocument({data:buf}).promise;
+  let full='';
+  for(let i=1;i<=pdf.numPages;i++){
+    const page=await pdf.getPage(i);
+    const content=await page.getTextContent();
+    let lastY=null,pageLines=[];
+    for(const it of content.items){
+      const y=Math.round(it.transform[5]);
+      if(lastY!==null && Math.abs(y-lastY)>4)pageLines.push('\n');
+      else if(lastY!==null)pageLines.push(' ');
+      pageLines.push(it.str);
+      lastY=y;
+    }
+    full+=pageLines.join('')+'\n';
+  }
+  return full;
+}
+
+function editMateria(id){openLauncher('materia',{edit:D.materias.find(m=>m.id==id)})}
+function editAvaliacao(id){openLauncher('avaliacao',{edit:D.avaliacoes.find(a=>a.id==id)})}
+function editFalta(id){openLauncher('falta',{edit:D.faltas.find(f=>f.id==id)})}
+function editResumo(id){openLauncher('resumo',{edit:D.resumos.find(r=>r.id==id)})}
+
+function openLauncher(kind,opts={}){
+  toggleRad(false);
+  const ed=opts.edit||null;
+  const activeSem=ed?.semestre_id||opts.targetSem||semId;
+  const mats=getMatsDoSemestre(activeSem);
+  const ov=document.createElement('div');ov.className='fs-ov';
+  const bgMap={materia:'#ECE4FA',avaliacao:'#FDF0C9',falta:'#FBE3E4',resumo:'#ECE4FA',lembrete:'#DCF2E6'};
+  ov.style.setProperty('--th-l',bgMap[kind]||'#ECE4FA');
+
+  if(kind==='materia'){
+    let grupos=[...(ed?.regras_nota?.grupos||[{id:'g1',nome:'Avaliação Teórica',peso:1,tipo_calc:'simples',min5:false}])];
+    const exameModoInit=ed?.regras_nota?.exame_modo||'media2';
+    let slots=ed?[...D.horarios.filter(h=>h.materia_id==ed.id)]:[];
+    let importedAvs=[];
+    let iconeSel=getMatEmoji(ed);
+    const isContinuaInit=!!ed?.regras_nota?.continua;
+    const initCor=ed?inferCorMat(ed.codigo,ed.categoria,ed.cor):'rx';
+
+    ov.innerHTML=`
+      <div class="fs-top">
+        <div class="fs-bar"><button class="fs-cancel" id="xCl">Cancelar</button><span class="fs-pill">${ed?'Editar Cadastro':'Nova Matéria / Atividade'}</span></div>
+        <input id="mNome" class="fs-title-inp" placeholder="Nome (ex: Semiologia, Liga de Cardio…)" value="${ed?.nome||''}">
+      </div>
+      <div class="fs-sheet">
+        ${!ed?`
+        <div class="pastel-card rx" style="padding:14px;border-radius:18px;margin-bottom:14px" id="pdfImportCard">
+          <div class="sp">
+            <div>
+              <b style="font-size:13px">📄 Importar Programa da Disciplina</b>
+              <small style="color:var(--tx);opacity:.75">Extrai código, créditos, pesos e datas de provas</small>
+            </div>
+            <div style="display:flex;gap:6px">
+              <label class="ico-pill" style="background:var(--graf);color:#FFF;cursor:pointer">
+                📎 PDF <input id="sylPdf" type="file" accept=".pdf" style="display:none">
+              </label>
+              <button type="button" class="ico-pill" id="sylTxtBtn">📋 Colar texto</button>
+            </div>
+          </div>
+          <div id="sylTxtBox" style="display:none;margin-top:10px">
+            <textarea id="sylTxtArea" rows="4" placeholder="Cole aqui o texto da ementa / programa da disciplina…" style="width:100%;border-radius:12px;border:1px solid var(--bd);padding:9px;font:12px inherit"></textarea>
+            <button type="button" class="fs-pill" style="margin-top:6px;font-size:11px" id="sylParseBtn">Analisar texto</button>
+          </div>
+          <div id="sylPreview" style="margin-top:10px"></div>
+        </div>`:''}
+
+        <div class="fs-row"><span class="fs-lbl">Categoria</span><select id="mCat" class="fs-sel">${CATS_MAT.map(c=>`<option value="${c}" ${(ed?.categoria||'Obrigatória')===c?'selected':''}>${c}</option>`).join('')}</select></div>
+        <div class="fs-row"><span class="fs-lbl">Código / Sigla</span><input id="mCod" class="fs-inp" placeholder="Ex: EN321, LIGECC" value="${ed?.codigo||''}"></div>
+
+        <div id="blkDisc">
+          <div class="fs-row"><span class="fs-lbl">Créditos (x15h)</span><input id="mCred" class="fs-inp" type="number" min="1" max="30" value="${ed?.creditos??4}"></div>
+          <div class="fs-row"><span class="fs-lbl">Horas extensão inclusas</span><input id="mExt" class="fs-inp" type="number" min="0" value="${ed?.horas_extensao??0}"></div>
+          <div class="fs-row"><span class="fs-lbl">Presença mínima</span>
+            <select id="mPres" class="fs-sel">
+              <option value="75" ${(ed?.presenca_min??75)==75?'selected':''}>75% (Teórica)</option>
+              <option value="85" ${(ed?.presenca_min??75)==85?'selected':''}>85% (Teórico-prática)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="blkExtra" style="display:none">
+          <div class="fs-row" id="rowContinua">
+            <span class="fs-lbl">Duração</span>
+            <select id="mContinua" class="fs-sel">
+              <option value="0" ${!isContinuaInit?'selected':''}>1 semestre (atual)</option>
+              <option value="1" ${isContinuaInit?'selected':''}>Contínua (vários semestres)</option>
+            </select>
+          </div>
+          <div class="fs-row" id="rowProf"><span class="fs-lbl">Professor / Orientador</span><input id="mProf" class="fs-inp" placeholder="Nome do docente" value="${ed?.professor||''}"></div>
+          <div class="fs-row" id="rowLoc"><span class="fs-lbl">Local / Campo</span><input id="mLoc" class="fs-inp" placeholder="Ex: HC, UBS, FEnf" value="${ed?.local||''}"></div>
+          <div class="fs-row" id="rowMetaH"><span class="fs-lbl">Total de Horas</span><input id="mMetaH" class="fs-inp" type="number" min="0" value="${ed?.meta_horas??0}"></div>
+          <div class="fs-row" id="rowMetaMensal"><span class="fs-lbl">Meta horas estágio/mês</span><input id="mMetaM" class="fs-inp" type="number" min="0" placeholder="0 se não tiver" value="${ed?.meta_horas_mensal??0}"></div>
+          <div class="fs-row" id="rowBolsa"><span class="fs-lbl">Bolsa / Agência</span><input id="mBolsa" class="fs-inp" placeholder="Ex: PIBIC, FAPESP, Voluntária" value="${ed?.bolsa||''}"></div>
+          <div class="fs-row" id="rowVig"><span class="fs-lbl">Vigência</span><input id="mVig" class="fs-inp" placeholder="Ex: 08/2026 a 07/2027" value="${ed?.vigencia||''}"></div>
+        </div>
+
+        <div class="fs-row"><span class="fs-lbl">Cor do card</span><select id="mCor" class="fs-sel">${CORES_MAT.map(c=>`<option value="${c.id}" ${initCor===c.id?'selected':''}>${c.nome}</option>`).join('')}</select></div>
+        <div class="fs-row" style="align-items:flex-start">
+          <span class="fs-lbl" style="padding-top:8px">Emoji da matéria</span>
+          <div class="ico-picker" id="mIcoPicker">
+            ${EMOJI_PRESETS.map(em=>`<button type="button" class="ico-opt ${iconeSel===em?'on':''}" data-ico="${em}">${em}</button>`).join('')}
+            <input type="text" id="mEmojiCustom" class="emoji-custom-inp" maxlength="4" value="${iconeSel}" title="Ou digite qualquer emoji aqui">
+          </div>
+        </div>
+
+        <div id="blkGradeFormula">
+          <div style="margin-top:16px">
+            <div class="sp"><span class="cap">Horários na Grade Semanal</span><button type="button" class="ghost" id="addSlotBtn">＋ Dia/Horário</button></div>
+            <div id="slotsBox" style="margin-top:8px"></div>
+          </div>
+
+          <div style="margin-top:18px">
+            <div class="sp"><span class="cap">Blocos de Avaliação (Cálculo da Média)</span><button type="button" class="ghost" id="addGrpBtn">＋ Bloco de Nota</button></div>
+            <div id="grpsBox" style="margin-top:8px"></div>
+            <div class="fs-row"><span class="fs-lbl">Regra do Exame Final</span>
+              <select id="mExModo" class="fs-sel">
+                <option value="media2" ${exameModoInit==='media2'?'selected':''}>(Média Semestre + Exame) ÷ 2 ≥ 5,0</option>
+                <option value="substitui" ${exameModoInit==='substitui'?'selected':''}>Nota do Exame substitui (≥ 5,0)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="fs-foot">${ed?'<button class="fs-del" id="xDel">Excluir</button>':''}<button class="fs-save" id="xSv">Salvar</button></div>`;
+    document.body.append(ov);
+    ov.querySelector('#xCl').onclick=()=>ov.remove();
+
+    const syncCatFields=()=>{
+      const cat=ov.querySelector('#mCat').value;
+      const isDisc=['Obrigatória','Eletiva (Bloco 1)','Eletiva (Bloco 2 - Enf.)'].includes(cat);
+      ov.querySelector('#blkDisc').style.display=isDisc?'block':'none';
+      ov.querySelector('#blkGradeFormula').style.display=isDisc?'block':'none';
+      if(ov.querySelector('#pdfImportCard'))ov.querySelector('#pdfImportCard').style.display=isDisc?'block':'none';
+      ov.querySelector('#blkExtra').style.display=!isDisc?'block':'none';
+
+      ov.querySelector('#rowContinua').style.display=['Liga','IC','Extensão'].includes(cat)?'flex':'none';
+      ov.querySelector('#rowProf').style.display=['Extensão','IC','Estágio'].includes(cat)?'flex':'none';
+      ov.querySelector('#rowLoc').style.display=['Extensão','Estágio'].includes(cat)?'flex':'none';
+      ov.querySelector('#rowMetaH').style.display=['Extensão','Estágio'].includes(cat)?'flex':'none';
+      ov.querySelector('#rowMetaMensal').style.display=cat==='Liga'?'flex':'none';
+      ov.querySelector('#rowBolsa').style.display=cat==='IC'?'flex':'none';
+      ov.querySelector('#rowVig').style.display=cat==='IC'?'flex':'none';
+
+      const codVal=ov.querySelector('#mCod').value;
+      ov.querySelector('#mCor').value=inferCorMat(codVal,cat,ov.querySelector('#mCor').value);
+    };
+    ov.querySelector('#mCat').onchange=syncCatFields;
+    ov.querySelector('#mCod').oninput=()=>{
+      const cat=ov.querySelector('#mCat').value;
+      const codVal=ov.querySelector('#mCod').value;
+      ov.querySelector('#mCor').value=inferCorMat(codVal,cat,ov.querySelector('#mCor').value);
+    };
+    syncCatFields();
+
+    const renderSlotsForm=()=>{
+      ov.querySelector('#slotsBox').innerHTML=slots.map((s,i)=>`
+        <div class="mini-box sp" style="gap:6px">
+          <select class="sDia pill-sel" style="padding:6px 28px 6px 12px;font-size:12px">
+            ${[1,2,3,4,5,6].map(d=>`<option value="${d}" ${s.dia_semana==d?'selected':''}>${DIAS[d]}</option>`).join('')}
+          </select>
+          <input type="time" class="sIni pill-inp" value="${s.hora_inicio||'08:00'}" style="padding:6px 10px;font-size:12px">
+          <input type="time" class="sFim pill-inp" value="${s.hora_fim||'12:00'}" style="padding:6px 10px;font-size:12px">
+          <button type="button" class="sh-close" onclick="this.parentElement.remove()">✕</button>
+        </div>
+      `).join('')||'<small class="mut">Nenhum horário adicionado.</small>';
+    };
+    renderSlotsForm();
+    ov.querySelector('#addSlotBtn').onclick=()=>{slots.push({dia_semana:1,hora_inicio:'08:00',hora_fim:'12:00'});renderSlotsForm();};
+
+    ov.querySelectorAll('#mIcoPicker .ico-opt').forEach(btn=>{
+      btn.onclick=()=>{
+        iconeSel=btn.dataset.ico;
+        ov.querySelector('#mEmojiCustom').value=iconeSel;
+        ov.querySelectorAll('#mIcoPicker .ico-opt').forEach(b=>b.classList.toggle('on',b===btn));
+      };
+    });
+    ov.querySelector('#mEmojiCustom').oninput=e=>{
+      const v=e.target.value.trim();
+      if(v)iconeSel=v;
+      ov.querySelectorAll('#mIcoPicker .ico-opt').forEach(b=>b.classList.toggle('on',b.dataset.ico===iconeSel));
+    };
+
+    const renderGrpsForm=()=>{
+      ov.querySelector('#grpsBox').innerHTML=grupos.map((g,i)=>`
+        <div class="mini-box">
+          <div class="sp" style="gap:6px;margin-bottom:6px">
+            <input class="gNome" value="${g.nome}" placeholder="Nome (ex: Prova Teórica, AC, Prática)" style="flex:1;border:0;background:#FFFDF9;padding:7px 10px;border-radius:8px;font:700 13px inherit">
+            <input class="gPeso" type="number" step="0.1" value="${g.peso}" title="Peso" style="width:62px;border:0;background:#FFFDF9;padding:7px;border-radius:8px;font:700 13px inherit">
+            ${grupos.length>1?`<button type="button" class="sh-close" onclick="this.closest('.mini-box').remove()">✕</button>`:''}
+          </div>
+          <div class="sp" style="font-size:11px">
+            <select class="gCalc pill-sel" style="padding:5px 28px 5px 12px;font-size:11px">
+              <option value="simples" ${g.tipo_calc==='simples'?'selected':''}>Média simples das notas do bloco</option>
+              <option value="ponderada" ${g.tipo_calc==='ponderada'?'selected':''}>Média ponderada por peso</option>
+              <option value="soma" ${g.tipo_calc==='soma'?'selected':''}>Soma direta das notas do bloco</option>
+            </select>
+            <label style="display:flex;align-items:center;gap:4px;font-weight:700"><input type="checkbox" class="gMin5" ${g.min5?'checked':''}> Mín. 5,0 p/ exame</label>
+          </div>
+        </div>
+      `).join('');
+    };
+    renderGrpsForm();
+    ov.querySelector('#addGrpBtn').onclick=()=>{grupos.push({id:'g'+(Date.now()%10000),nome:'Avaliação Prática',peso:1,tipo_calc:'simples',min5:false});renderGrpsForm();};
+
+    if(!ed){
+      const renderImportedPreview=()=>{
+        const box=ov.querySelector('#sylPreview');
+        if(!importedAvs.length){
+          box.innerHTML='<small style="color:var(--vd)">✓ Dados básicos e blocos de nota preenchidos abaixo.</small>';
+          return;
+        }
+        box.innerHTML=`
+          <small class="cap" style="margin-bottom:6px">Prévia editável de provas/datas detectadas (${importedAvs.length}):</small>
+          ${importedAvs.map((av,i)=>`
+            <div class="mini-box" data-local="${av.local_pratica||''}" style="background:#FFFDF9;padding:8px">
+              <div class="sp" style="gap:6px;margin-bottom:6px">
+                <input class="impTit" value="${av.titulo}" style="flex:1;border:0;font:700 12px inherit">
+                <button type="button" class="sh-close" style="padding:4px 7px" onclick="this.closest('.mini-box').remove()">✕</button>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px">
+                <select class="impTipo pill-sel" style="padding:5px 28px 5px 10px;font-size:11px">
+                  ${TIPOS_AV.map(t=>`<option value="${t}" ${av.tipo===t?'selected':''}>${t}</option>`).join('')}
+                </select>
+                <select class="impGrp pill-sel" style="padding:5px 28px 5px 10px;font-size:11px">
+                  ${grupos.map(g=>`<option value="${g.id}" ${av.grupo_id===g.id?'selected':''}>Bloco: ${g.nome}</option>`).join('')}
+                </select>
+                <input type="date" class="impData pill-inp" value="${av.data}" style="padding:5px 10px;font-size:11px">
+              </div>
+            </div>
+          `).join('')}
+        `;
+      };
+
+      const aplicarEmenta=rawText=>{
+        const parsed=parseSyllabusText(rawText);
+        if(parsed.codigo){
+          ov.querySelector('#mCod').value=parsed.codigo;
+          ov.querySelector('#mCor').value=inferCorMat(parsed.codigo,ov.querySelector('#mCat').value,ov.querySelector('#mCor').value);
+        }
+        if(parsed.nome)ov.querySelector('#mNome').value=parsed.nome;
+        if(parsed.creditos)ov.querySelector('#mCred').value=parsed.creditos;
+        ov.querySelector('#mPres').value=String(parsed.presenca_min);
+        ov.querySelector('#mExModo').value=parsed.exame_modo;
+        if(parsed.horarios && parsed.horarios.length){
+          slots=parsed.horarios;
+          renderSlotsForm();
+        }
+        grupos=parsed.grupos;
+        renderGrpsForm();
+        importedAvs=parsed.avaliacoes;
+        renderImportedPreview();
+      };
+
+      ov.querySelector('#sylTxtBtn').onclick=()=>{
+        const b=ov.querySelector('#sylTxtBox');
+        b.style.display=b.style.display==='none'?'block':'none';
+      };
+      ov.querySelector('#sylParseBtn').onclick=()=>{
+        const t=ov.querySelector('#sylTxtArea').value.trim();
+        if(!t)return alert('Cole o texto do programa primeiro.');
+        aplicarEmenta(t);
+      };
+      ov.querySelector('#sylPdf').onchange=async e=>{
+        const file=e.target.files[0];if(!file)return;
+        ov.querySelector('#sylPreview').innerHTML='<small>Lendo PDF da ementa…</small>';
+        try{
+          const txt=await extractPdfText(file);
+          aplicarEmenta(txt);
+        }catch(err){
+          ov.querySelector('#sylPreview').innerHTML='';
+          er(err);
+        }
+      };
+    }
+
+    if(ed)ov.querySelector('#xDel').onclick=async()=>{if(confirm('Excluir cadastro?')){await ex('fac_materias','delete',null,ed.id);ov.remove();}};
+    ov.querySelector('#xSv').onclick=async()=>{
+      const nome=ov.querySelector('#mNome').value.trim();if(!nome)return alert('Digite o nome.');
+      const cat=ov.querySelector('#mCat').value;
+      const codClean=ov.querySelector('#mCod').value.trim().toUpperCase()||null;
+      const isDisc=['Obrigatória','Eletiva (Bloco 1)','Eletiva (Bloco 2 - Enf.)'].includes(cat);
+      const isContinua=['Liga','IC','Extensão'].includes(cat) && ov.querySelector('#mContinua')?.value==='1';
+      const corFinal=inferCorMat(codClean,cat,ov.querySelector('#mCor').value);
+      const btn=ov.querySelector('#xSv');
+      btn.disabled=true;btn.textContent='Salvando…';
+      try{
+        const grpEls=[...ov.querySelectorAll('#grpsBox .mini-box')];
+        const gruposFinal=grpEls.map((el,idx)=>({
+          id:grupos[idx]?.id||('g'+(idx+1)),
+          nome:el.querySelector('.gNome').value.trim()||('Bloco '+(idx+1)),
+          peso:+el.querySelector('.gPeso').value||1,
+          tipo_calc:el.querySelector('.gCalc').value,
+          min5:el.querySelector('.gMin5').checked
+        }));
+        const slotEls=[...ov.querySelectorAll('#slotsBox .mini-box')];
+        const slotsFinal=slotEls.map(el=>({
+          dia_semana:+el.querySelector('.sDia').value,
+          hora_inicio:el.querySelector('.sIni').value,
+          hora_fim:el.querySelector('.sFim').value
+        }));
+
+        const regrasPrev=ed?.regras_nota||{};
+        const res=await rpc('fac_exec',{tabela:'fac_materias',acao:ed?'update':'insert',dados:{
+          semestre_id:activeSem,nome,
+          codigo:codClean,
+          categoria:cat,
+          creditos:isDisc?(+ov.querySelector('#mCred').value||4):0,
+          horas_extensao:isDisc?(+ov.querySelector('#mExt').value||0):0,
+          presenca_min:isDisc?(+ov.querySelector('#mPres').value||75):75,
+          professor:ov.querySelector('#mProf')?.value.trim()||null,
+          local:ov.querySelector('#mLoc')?.value.trim()||null,
+          meta_horas:+ov.querySelector('#mMetaH')?.value||0,
+          meta_horas_mensal:+ov.querySelector('#mMetaM')?.value||0,
+          bolsa:ov.querySelector('#mBolsa')?.value.trim()||null,
+          vigencia:ov.querySelector('#mVig')?.value.trim()||null,
+          cor:corFinal,
+          regras_nota:{...regrasPrev,grupos:gruposFinal,exame_modo:ov.querySelector('#mExModo').value,icone:iconeSel,continua:isContinua}
+        },alvo:ed?String(ed.id):null});
+
+        let matIdSaved=ed?ed.id:res?.id;
+        if(!matIdSaved){
+          const fresh=await rpc('fac_ler',{});
+          const match=(fresh.materias||[]).filter(m=>m.semestre_id===activeSem && m.nome===nome).pop();
+          matIdSaved=match?.id;
+        }
+        if(matIdSaved && isDisc){
+          const antigos=D.horarios.filter(h=>h.materia_id==matIdSaved);
+          for(const ant of antigos){await rpc('fac_exec',{tabela:'fac_horarios',acao:'delete',alvo:String(ant.id)});}
+          for(const sl of slotsFinal){
+            await rpc('fac_exec',{tabela:'fac_horarios',acao:'insert',dados:{semestre_id:activeSem,materia_id:matIdSaved,dia_semana:sl.dia_semana,hora_inicio:sl.hora_inicio,hora_fim:sl.hora_fim}});
+          }
+          const impRows=[...ov.querySelectorAll('#sylPreview .mini-box')];
+          for(const r of impRows){
+            const tit=r.querySelector('.impTit').value.trim();
+            const dt=r.querySelector('.impData').value;
+            const tp=r.querySelector('.impTipo').value;
+            const grpSaved=r.querySelector('.impGrp')?.value||gruposFinal[0]?.id||null;
+            const locSaved=r.dataset.local||(tp==='Prática'?'Laboratório':null);
+            if(tit && dt){
+              await rpc('fac_exec',{tabela:'fac_avaliacoes',acao:'insert',dados:{
+                semestre_id:activeSem,materia_id:matIdSaved,titulo:tit,tipo:tp,
+                local_pratica:tp==='Prática'?locSaved:null,
+                grupo_id:grpSaved,data_entrega:dt,concluido:dt<today(),peso:1
+              }});
+            }
+          }
+        }
+        await load();ov.remove();
+      }catch(err){
+        btn.disabled=false;btn.textContent='Salvar';
+        er(err);
+      }
+    };
+  }
+  else if(kind==='avaliacao'){
+    const defMat=ed?.materia_id||opts.materiaId||(mats[0]?.id||'');
+    const getGruposMat=mid=>{const m=matById(mid);return m?.regras_nota?.grupos||[];};
+    const tipoAtual=ed?.tipo||'Prova';
+
+    ov.innerHTML=`
+      <div class="fs-top">
+        <div class="fs-bar"><button class="fs-cancel" id="xCl">Cancelar</button><span class="fs-pill">${ed?'Editar Atividade':'Prova / Trabalho / Prática'}</span></div>
+        <input id="aTit" class="fs-title-inp" placeholder="Título (ex: Prova 1 - Cardio)" value="${ed?.titulo||''}">
+      </div>
+      <div class="fs-sheet">
+        <div class="fs-row"><span class="fs-lbl">Matéria</span><select id="aMat" class="fs-sel">${mats.map(m=>`<option value="${m.id}" ${String(defMat)===String(m.id)?'selected':''}>${matLabel(m)}</option>`).join('')}</select></div>
+        <div class="fs-row"><span class="fs-lbl">Categoria / Tipo</span><select id="aTipo" class="fs-sel">${TIPOS_AV.map(t=>`<option value="${t}" ${tipoAtual===t?'selected':''}>${t}</option>`).join('')}</select></div>
+
+        <div class="fs-row" id="aVincRow" style="display:${tipoAtual==='Apresentação'?'flex':'none'}">
+          <span class="fs-lbl">Vincular a atividade</span>
+          <select id="aVinc" class="fs-sel"></select>
+        </div>
+
+        <div class="fs-row" id="aGrupoNomeRow" style="display:${(tipoAtual==='Trabalho em grupo' || (tipoAtual==='Apresentação' && ed?.nome_grupo))?'flex':'none'}">
+          <span class="fs-lbl">Nome do grupo</span>
+          <input id="aGrupoNome" class="fs-inp" placeholder="Ex: Grupo 3 - Emergência" value="${ed?.nome_grupo||''}">
+        </div>
+
+        <div class="fs-row" id="aLocalRow" style="display:${tipoAtual==='Prática'?'flex':'none'}">
+          <span class="fs-lbl">Local da Prática</span>
+          <select id="aLocal" class="fs-sel">
+            <option value="Laboratório" ${(ed?.local_pratica||'Laboratório')==='Laboratório'?'selected':''}>Laboratório (Levar Jaleco)</option>
+            <option value="CS" ${ed?.local_pratica==='CS'?'selected':''}>CS - Centro de Saúde (Levar Jaleco)</option>
+            <option value="HC/Caism" ${ed?.local_pratica==='HC/Caism'?'selected':''}>HC/Caism (Levar Scrub)</option>
+          </select>
+        </div>
+
+        <div class="fs-row"><span class="fs-lbl">Data</span><input id="aData" class="fs-inp" type="date" value="${ed?.data_entrega||today()}"></div>
+
+        <div id="aNotaCampos">
+          <div class="fs-row" id="aGrpRow"><span class="fs-lbl">Bloco na média</span><select id="aGrp" class="fs-sel"></select></div>
+          <div class="fs-row"><span class="fs-lbl">Nota (0 a 10)</span><input id="aNota" class="fs-inp" type="number" step="0.01" min="0" max="10" placeholder="0 enquanto vazia" value="${ed?.nota??''}"></div>
+          <div class="fs-row"><span class="fs-lbl">Peso (se ponderada)</span><input id="aPeso" class="fs-inp" type="number" step="0.1" value="${ed?.peso??1}"></div>
+        </div>
+
+        <div class="fs-row"><span class="fs-lbl">Concluído?</span><input id="aConc" type="checkbox" ${ed?.concluido?'checked':''} style="width:22px;height:22px"></div>
+        ${ed?`<div style="margin-top:14px"><button type="button" class="ghost" style="width:100%;padding:12px" id="expIosBtn">📲 Exportar para Calendário / Lembretes</button></div>`:''}
+      </div>
+      <div class="fs-foot">${ed?'<button class="fs-del" id="xDel">Excluir</button>':''}<button class="fs-save" id="xSv">Salvar</button></div>`;
+    document.body.append(ov);
+    ov.querySelector('#xCl').onclick=()=>ov.remove();
+
+    const syncVinculos=()=>{
+      const mid=ov.querySelector('#aMat').value;
+      const candidatos=D.avaliacoes.filter(x=>x.semestre_id===activeSem && String(x.materia_id)===String(mid) && (!ed || x.id!=ed.id) && ['Trabalho em grupo','Prova','Estudo Dirigido'].includes(x.tipo));
+      const sel=ov.querySelector('#aVinc');
+      sel.innerHTML='<option value="">Sem vínculo (avulsa)</option>'+candidatos.map(c=>`<option value="${c.id}" ${String(ed?.vinculo_avaliacao_id||'')===String(c.id)?'selected':''}>${c.tipo}: ${c.titulo}${c.nome_grupo?' · Grupo: '+c.nome_grupo:''}</option>`).join('');
+    };
+
+    const syncGrpOptions=()=>{
+      const grps=getGruposMat(ov.querySelector('#aMat').value);
+      const sel=ov.querySelector('#aGrp');
+      sel.innerHTML=grps.length?grps.map(g=>`<option value="${g.id}" ${ed?.grupo_id===g.id?'selected':''}>${g.nome} (peso ${g.peso})</option>`).join(''):'<option value="">Média geral</option>';
+    };
+
+    const updateTipoUI=()=>{
+      const tp=ov.querySelector('#aTipo').value;
+      ov.querySelector('#aLocalRow').style.display=tp==='Prática'?'flex':'none';
+      ov.querySelector('#aVincRow').style.display=tp==='Apresentação'?'flex':'none';
+      const temGrupoHerdado=tp==='Apresentação' && (ov.querySelector('#aVinc').value || ov.querySelector('#aGrupoNome').value.trim());
+      ov.querySelector('#aGrupoNomeRow').style.display=(tp==='Trabalho em grupo'||temGrupoHerdado)?'flex':'none';
+    };
+
+    syncGrpOptions();
+    syncVinculos();
+    updateTipoUI();
+
+    ov.querySelector('#aTipo').onchange=updateTipoUI;
+    ov.querySelector('#aMat').onchange=()=>{syncGrpOptions();syncVinculos();};
+    ov.querySelector('#aVinc').onchange=e=>{
+      const vId=e.target.value;
+      if(vId){
+        const ref=D.avaliacoes.find(x=>String(x.id)===String(vId));
+        if(ref){
+          const titInp=ov.querySelector('#aTit');
+          if(!titInp.value.trim() || titInp.value.startsWith('Apresentação: ')){
+            titInp.value='Apresentação: '+ref.titulo;
+          }
+          if(ref.nome_grupo){
+            ov.querySelector('#aGrupoNome').value=ref.nome_grupo;
+            ov.querySelector('#aGrupoNomeRow').style.display='flex';
+          }
+        }
+      }
+      updateTipoUI();
+    };
+
+    if(ed && ov.querySelector('#expIosBtn'))ov.querySelector('#expIosBtn').onclick=()=>exportarAvaliacaoIOS(ed);
+    if(ed)ov.querySelector('#xDel').onclick=async()=>{if(confirm('Excluir atividade?')){await ex('fac_avaliacoes','delete',null,ed.id);ov.remove();}};
+
+    ov.querySelector('#xSv').onclick=async()=>{
+      const titulo=ov.querySelector('#aTit').value.trim();if(!titulo)return alert('Digite o título.');
+      const mid=+ov.querySelector('#aMat').value;if(!mid)return alert('Cadastre uma matéria primeiro.');
+      const mObj=matById(mid);
+      const tipo=ov.querySelector('#aTipo').value;
+      const isPratica=tipo==='Prática';
+      const notaRaw=ov.querySelector('#aNota').value;
+      const dtVal=ov.querySelector('#aData').value;
+      const vincVal=tipo==='Apresentação'?(ov.querySelector('#aVinc').value||null):null;
+      const grpNomeVal=(tipo==='Trabalho em grupo'||tipo==='Apresentação')?(ov.querySelector('#aGrupoNome').value.trim()||null):null;
+
+      try{
+        await ex('fac_avaliacoes',ed?'update':'insert',{
+          semestre_id:mObj?mObj.semestre_id:activeSem,materia_id:mid,titulo,tipo,
+          local_pratica:isPratica?ov.querySelector('#aLocal').value:null,
+          nome_grupo:grpNomeVal,
+          vinculo_avaliacao_id:vincVal?+vincVal:null,
+          grupo_id:ov.querySelector('#aGrp').value||null,
+          data_entrega:dtVal,
+          concluido:ov.querySelector('#aConc').checked||notaRaw!==''||(dtVal && dtVal<today()),
+          nota:notaRaw!==''?+notaRaw:null,
+          peso:+ov.querySelector('#aPeso').value||1
+        },ed?.id);
+        ov.remove();
+      }catch(err){er(err);}
+    };
+  }
+  else if(kind==='falta'){
+    if(ed){
+      ov.innerHTML=`
+        <div class="fs-top"><div class="fs-bar"><button class="fs-cancel" id="xCl">Cancelar</button><span class="fs-pill">Editar Falta</span></div><div style="margin-top:16px;font-weight:800;font-size:22px">${matLabel(matById(ed.materia_id))||'Falta'}</div></div>
+        <div class="fs-sheet">
+          <div class="fs-row"><span class="fs-lbl">Data</span><input id="fData" class="fs-inp" type="date" value="${ed.data}"></div>
+          <div class="fs-row"><span class="fs-lbl">Período</span><input id="fPer" class="fs-inp" value="${ed.periodo}"></div>
+          <div class="fs-row"><span class="fs-lbl">Horas faltadas</span><input id="fHrs" class="fs-inp" type="number" step="0.5" value="${ed.horas}"></div>
+          <div class="fs-row"><span class="fs-lbl">Observação</span><input id="fObs" class="fs-inp" value="${ed.observacao||''}"></div>
+        </div>
+        <div class="fs-foot"><button class="fs-del" id="xDel">Excluir</button><button class="fs-save" id="xSv">Salvar alterações</button></div>`;
+      document.body.append(ov);
+      ov.querySelector('#xCl').onclick=()=>ov.remove();
+      ov.querySelector('#xDel').onclick=async()=>{if(confirm('Excluir esta falta?')){await ex('fac_faltas','delete',null,ed.id);ov.remove();}};
+      ov.querySelector('#xSv').onclick=async()=>{
+        try{
+          await ex('fac_faltas','update',{data:ov.querySelector('#fData').value,periodo:ov.querySelector('#fPer').value.trim(),horas:+ov.querySelector('#fHrs').value,observacao:ov.querySelector('#fObs').value.trim()||null},ed.id);
+          ov.remove();
+        }catch(err){er(err);}
+      };
+    }else{
+      ov.innerHTML=`
+        <div class="fs-top"><div class="fs-bar"><button class="fs-cancel" id="xCl">Cancelar</button><span class="fs-pill">Registrar Falta pela Grade</span></div><div style="margin-top:14px;font-weight:800;font-size:22px">Quando você faltou?</div></div>
+        <div class="fs-sheet">
+          <div class="fs-row"><span class="fs-lbl">Data</span><input id="fData" class="fs-inp" type="date" value="${today()}"></div>
+          <div class="fs-row"><span class="fs-lbl">Período</span>
+            <select id="fPer" class="fs-sel"><option value="Dia inteiro">Dia inteiro</option><option value="Manhã">Manhã (até 12:30)</option><option value="Tarde">Tarde (12:30 às 18:00)</option><option value="Noite">Noite (após 18:00)</option></select>
+          </div>
+          <div class="fs-row"><span class="fs-lbl">Observação</span><input id="fObs" class="fs-inp" placeholder="Opcional"></div>
+          <div style="margin-top:14px"><small class="cap" style="margin-bottom:8px">Matérias detectadas na grade:</small><div id="fPreview"></div></div>
+        </div>
+        <div class="fs-foot"><button class="fs-save" id="xSv">Confirmar falta</button></div>`;
+      document.body.append(ov);
+      ov.querySelector('#xCl').onclick=()=>ov.remove();
+      let detectadas=[];
+      function calcPreview(){
+        const dtStr=ov.querySelector('#fData').value,per=ov.querySelector('#fPer').value;
+        const dow=new Date(dtStr+'T12:00:00').getDay();
+        const slots=D.horarios.filter(h=>h.semestre_id===semId && h.dia_semana===dow && h.materia_id);
+        const filtrados=slots.filter(h=>per==='Dia inteiro'?true:per==='Manhã'?h.hora_inicio<'12:30':per==='Tarde'?(h.hora_inicio>='12:30'&&h.hora_inicio<'18:00'):h.hora_inicio>='18:00');
+        const map={};filtrados.forEach(s=>{map[s.materia_id]=(map[s.materia_id]||0)+calcHorasSlot(s.hora_inicio,s.hora_fim);});
+        detectadas=Object.entries(map).map(([mid,hrs])=>({materia_id:+mid,horas:+hrs.toFixed(2)}));
+        ov.querySelector('#fPreview').innerHTML=detectadas.length
+          ?detectadas.map(d=>`<div class="pastel-card al" style="padding:12px 16px;margin-bottom:8px"><div class="sp"><b>${matLabel(matById(d.materia_id))||'Matéria'}</b><span class="tag dk">− ${d.horas}h</span></div></div>`).join('')
+          :'<div class="card"><small class="mut">Nenhuma matéria cadastrada na grade para '+DIAS[dow]+' ('+per+').</small></div>';
+      }
+      ov.querySelector('#fData').onchange=calcPreview;ov.querySelector('#fPer').onchange=calcPreview;calcPreview();
+      ov.querySelector('#xSv').onclick=async()=>{
+        if(!detectadas.length)return alert('Nenhuma matéria encontrada neste dia/período.');
+        const dtStr=ov.querySelector('#fData').value,per=ov.querySelector('#fPer').value,obs=ov.querySelector('#fObs').value.trim()||null;
+        try{
+          for(const d of detectadas){await rpc('fac_exec',{tabela:'fac_faltas',acao:'insert',dados:{semestre_id:semId,materia_id:d.materia_id,data:dtStr,periodo:per,horas:d.horas,observacao:obs}});}
+          await load();ov.remove();
+        }catch(err){er(err);}
+      };
+    }
+  }
+  else if(kind==='resumo'){
+    const defMat=ed?.materia_id||opts.materiaId||(mats[0]?.id||'');
+    const avsSem=D.avaliacoes.filter(a=>a.semestre_id===activeSem);
+    ov.innerHTML=`
+      <div class="fs-top"><div class="fs-bar"><button class="fs-cancel" id="xCl">Cancelar</button><span class="fs-pill">${ed?'Editar Resumo':'Novo Resumo (Google Docs)'}</span></div><input id="rTit" class="fs-title-inp" placeholder="Título do resumo" value="${ed?.titulo||''}"></div>
+      <div class="fs-sheet">
+        <div class="fs-row"><span class="fs-lbl">Matéria</span><select id="rMat" class="fs-sel">${mats.map(m=>`<option value="${m.id}" ${String(defMat)===String(m.id)?'selected':''}>${matLabel(m)}</option>`).join('')}</select></div>
+        <div class="fs-row"><span class="fs-lbl">Data do resumo</span><input id="rData" class="fs-inp" type="date" value="${ed?.data_resumo||today()}"></div>
+        <div class="fs-row"><span class="fs-lbl">Vincular a Prova/Trab.</span>
+          <select id="rAv" class="fs-sel">
+            <option value="">Nenhuma (avulso)</option>
+            ${avsSem.map(a=>{const m=matById(a.materia_id);return`<option value="${a.id}" ${String(ed?.avaliacao_id||'')===String(a.id)?'selected':''}>${a.titulo}${m?' · '+matLabel(m):''} (${dw(a.data_entrega)})</option>`;}).join('')}
+          </select>
+        </div>
+        <div class="fs-row"><span class="fs-lbl">Link Google Docs</span><input id="rLink" class="fs-inp" type="url" placeholder="https://docs.google.com/..." value="${ed?.link_docs||''}"></div>
+        <div class="fs-row"><span class="fs-lbl">Status</span><select id="rStat" class="fs-sel">${['Em andamento','Pronto','Revisado'].map(s=>`<option value="${s}" ${(ed?.status||'Em andamento')===s?'selected':''}>${s}</option>`).join('')}</select></div>
+      </div>
+      <div class="fs-foot">${ed?'<button class="fs-del" id="xDel">Excluir</button>':''}<button class="fs-save" id="xSv">Salvar Resumo</button></div>`;
+    document.body.append(ov);
+    ov.querySelector('#xCl').onclick=()=>ov.remove();
+    if(ed)ov.querySelector('#xDel').onclick=async()=>{if(confirm('Excluir resumo?')){await ex('fac_resumos','delete',null,ed.id);ov.remove();}};
+    ov.querySelector('#xSv').onclick=async()=>{
+      const titulo=ov.querySelector('#rTit').value.trim(),link_docs=ov.querySelector('#rLink').value.trim(),mid=+ov.querySelector('#rMat').value;
+      if(!titulo||!link_docs||!mid)return alert('Preencha título, matéria e link do Google Docs.');
+      const mObj=matById(mid);
+      try{
+        await ex('fac_resumos',ed?'update':'insert',{
+          semestre_id:mObj?mObj.semestre_id:activeSem,materia_id:mid,titulo,link_docs,
+          data_resumo:ov.querySelector('#rData').value||null,
+          avaliacao_id:ov.querySelector('#rAv').value?+ov.querySelector('#rAv').value:null,
+          status:ov.querySelector('#rStat').value
+        },ed?.id);
+        ov.remove();
+      }catch(err){er(err);}
+    };
+  }
+  else if(kind==='lembrete'){
+    const avsSem=D.avaliacoes.filter(a=>a.semestre_id===semId && !a.concluido);
+    ov.innerHTML=`
+      <div class="fs-top"><div class="fs-bar"><button class="fs-cancel" id="xCl">Cancelar</button><span class="fs-pill">Novo Lembrete</span></div><input id="lTit" class="fs-title-inp" placeholder="O que precisa lembrar? (ex: Levar estetoscópio)"></div>
+      <div class="fs-sheet">
+        <div class="fs-row"><span class="fs-lbl">Vincular a</span>
+          <select id="lVincTipo" class="fs-sel">
+            <option value="nenhum">Lembrete pessoal (avulso)</option>
+            <option value="materia">Uma Matéria</option>
+            <option value="avaliacao">Uma Prova / Trabalho (vira sub-lembrete)</option>
+          </select>
+        </div>
+        <div class="fs-row" id="lMatRow" style="display:none"><span class="fs-lbl">Matéria</span>
+          <select id="lMat" class="fs-sel">${mats.map(m=>`<option value="${m.id}">${matLabel(m)}</option>`).join('')}</select>
+        </div>
+        <div class="fs-row" id="lAvRow" style="display:none"><span class="fs-lbl">Prova / Trabalho</span>
+          <select id="lAv" class="fs-sel">${avsSem.map(a=>`<option value="${a.id}">${a.titulo} (${matLabel(matById(a.materia_id))})</option>`).join('')}</select>
+        </div>
+        <div class="fs-row" id="lDataRow"><span class="fs-lbl">Data limite</span><input id="lData" class="fs-inp" type="date" value="${today()}"></div>
+      </div>
+      <div class="fs-foot"><button class="fs-save" id="xSv">Salvar Lembrete</button></div>`;
+    document.body.append(ov);
+    ov.querySelector('#xCl').onclick=()=>ov.remove();
+    ov.querySelector('#lVincTipo').onchange=e=>{
+      const v=e.target.value;
+      ov.querySelector('#lMatRow').style.display=v==='materia'?'flex':'none';
+      ov.querySelector('#lAvRow').style.display=v==='avaliacao'?'flex':'none';
+      ov.querySelector('#lDataRow').style.display=v==='avaliacao'?'none':'flex';
+    };
+    ov.querySelector('#xSv').onclick=async()=>{
+      const titulo=ov.querySelector('#lTit').value.trim();if(!titulo)return alert('Digite o lembrete.');
+      const vTipo=ov.querySelector('#lVincTipo').value;
+      try{
+        await ex('fac_lembretes','insert',{
+          titulo,
+          materia_id:vTipo==='materia'?+ov.querySelector('#lMat').value:null,
+          avaliacao_id:vTipo==='avaliacao'?+ov.querySelector('#lAv').value:null,
+          data_limite:vTipo==='avaliacao'?null:(ov.querySelector('#lData').value||null),
+          concluido:false
+        });
+        ov.remove();
+      }catch(err){er(err);}
+    };
+  }
+}
+
+async function toggleAvConcluida(id){const a=D.avaliacoes.find(x=>x.id==id);await ex('fac_avaliacoes','update',{concluido:!a.concluido},id);}
+async function toggleLembrete(id){const l=D.lembretes.find(x=>x.id==id);await ex('fac_lembretes','update',{concluido:!l.concluido},id);}
+async function delLembrete(id){await ex('fac_lembretes','delete',null,id);}
+
+async function novoSemestre(){
+  if(document.body.classList.contains('vp-mobile'))toggleSide(false);
+  const nome=(prompt('Nome do novo semestre (ex: 2027.2 · 4º Semestre)')||'').trim();
+  if(!nome)return;
+  const id=nome.toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,20)+'-'+Date.now().toString().slice(-3);
+  await ex('fac_semestres','insert',{id,nome,ordem:D.semestres.length+1});
+  semId=id;render();
+}
+
+async function importarHistorico2026(manual=false){
+  if(manual && !confirm('Importar todas as matérias, notas e datas de 2026.1 e 2026.2 para a aba Semestres?'))return;
+  localStorage.hist2026Imported='1';
+  const btn=$('#btnImportHist');
+  if(btn){btn.textContent='Importando…';btn.disabled=true;}
+
+  try{
+    const semsToEnsure=[
+      {id:'2026-1',nome:'2026.1 · 1º Semestre',ordem:1},
+      {id:'2026-2',nome:'2026.2 · 2º Semestre',ordem:2},
+      {id:'2027-1',nome:'2027.1 · 3º Semestre',ordem:3}
+    ];
+    for(const s of semsToEnsure){
+      if(!D.semestres.some(x=>x.id===s.id)){
+        await rpc('fac_exec',{tabela:'fac_semestres',acao:'insert',dados:s});
+      }
+    }
+
+    const historico=[
+      {
+        sem:'2026-1',cod:'BA133',nome:'Anatomia Humana Básica II',cat:'Obrigatória',cred:6,pres:75,cor:'vd',ico:'🫀',
+        regras:{
+          icone:'🫀',exame_modo:'media2',modo_geral:'soma',
+          grupos:[
+            {id:'gp1',nome:'P1 (0-8)',peso:0.5,tipo_calc:'soma',min5:false},
+            {id:'ged1',nome:'EDs P1 (0-2)',peso:0.5,tipo_calc:'soma',min5:false},
+            {id:'gp2',nome:'P2 (0-8)',peso:0.5,tipo_calc:'soma',min5:false},
+            {id:'ged2',nome:'EDs P2 (0-2)',peso:0.5,tipo_calc:'soma',min5:false}
+          ]
+        },
+        avs:[
+          {titulo:'P1',tipo:'Prova',data:'2026-04-06',nota:6.3,grupo:'gp1'},
+          {titulo:'Atividade - Sistema Tegumentar',tipo:'Estudo Dirigido',data:'2026-03-09',nota:0.5,grupo:'ged1'},
+          {titulo:'Atividade - Introdução à Anatomia',tipo:'Estudo Dirigido',data:'2026-03-09',nota:0.5,grupo:'ged1'},
+          {titulo:'Atividade - Sistema Esquelético',tipo:'Estudo Dirigido',data:'2026-03-16',nota:0.5,grupo:'ged1'},
+          {titulo:'Atividade - Sistema Articular',tipo:'Estudo Dirigido',data:'2026-03-23',nota:0.5,grupo:'ged1'},
+          {titulo:'P2',tipo:'Prova',data:'2026-06-29',nota:3.9,grupo:'gp2'},
+          {titulo:'Atividade - Sistema Muscular',tipo:'Estudo Dirigido',data:'2026-03-30',nota:0.22,grupo:'ged2'},
+          {titulo:'Atividade - Sistema Circulatório',tipo:'Estudo Dirigido',data:'2026-04-13',nota:0.22,grupo:'ged2'},
+          {titulo:'Atividade - Sistema Respiratório',tipo:'Estudo Dirigido',data:'2026-04-27',nota:0.22,grupo:'ged2'},
+          {titulo:'Atividade - Sistema Digestório',tipo:'Estudo Dirigido',data:'2026-05-04',nota:0.22,grupo:'ged2'},
+          {titulo:'Atividade - Sistema Genital Masculino',tipo:'Estudo Dirigido',data:'2026-06-22',nota:0.22,grupo:'ged2'},
+          {titulo:'Atividade - Sistema Urinário',tipo:'Estudo Dirigido',data:'2026-06-22',nota:0.22,grupo:'ged2'},
+          {titulo:'Atividade - Sistema Genital Feminino',tipo:'Estudo Dirigido',data:'2026-06-22',nota:0.22,grupo:'ged2'},
+          {titulo:'Atividade - Sistema Nervoso Periférico',tipo:'Estudo Dirigido',data:'2026-06-22',nota:0.23,grupo:'ged2'},
+          {titulo:'Atividade - Sistema Nervoso Central',tipo:'Estudo Dirigido',data:'2026-06-22',nota:0.23,grupo:'ged2'}
+        ]
+      },
+      {
+        sem:'2026-1',cod:'EN390',nome:'Metodologia de Pesquisa I',cat:'Obrigatória',cred:2,pres:75,cor:'rs',ico:'📄',
+        regras:{
+          icone:'📄',exame_modo:'media2',modo_geral:'soma',
+          grupos:[
+            {id:'ged',nome:'Estudos Dirigidos (0-10)',peso:0.5,tipo_calc:'soma',min5:false},
+            {id:'gac',nome:'Análises Críticas (0-10)',peso:0.5,tipo_calc:'soma',min5:false}
+          ]
+        },
+        avs:[
+          {titulo:'ED 1 - Título e Resumo',tipo:'Estudo Dirigido',data:'2026-03-17',nota:2.53,grupo:'ged'},
+          {titulo:'ED 2 - Introdução e Objetivos',tipo:'Estudo Dirigido',data:'2026-03-24',nota:2.53,grupo:'ged'},
+          {titulo:'ED 3 - Métodos e Resultados; Discussão e Conclusão',tipo:'Estudo Dirigido',data:'2026-05-12',nota:2.41,grupo:'ged'},
+          {titulo:'ED 4 - Referências e Citações',tipo:'Estudo Dirigido',data:'2026-05-12',nota:2.53,grupo:'ged'},
+          {titulo:'Análise Crítica - Artigo Qualitativo',tipo:'Trabalho em grupo',data:'2026-07-03',nota:4.9,grupo:'gac'},
+          {titulo:'Análise Crítica - Artigo Quantitativo',tipo:'Trabalho em grupo',data:'2026-07-03',nota:4.9,grupo:'gac'}
+        ]
+      },
+      {
+        sem:'2026-1',cod:'EN112',nome:'Saúde Coletiva I',cat:'Obrigatória',cred:5,pres:85,cor:'rs',ico:'🥼',
+        regras:{
+          icone:'🥼',exame_modo:'media2',
+          grupos:[
+            {id:'gprat',nome:'Avaliação Individual de Prática',peso:1,tipo_calc:'simples',min5:false},
+            {id:'ged',nome:'Estudos Dirigidos (Soma 10)',peso:1,tipo_calc:'soma',min5:false},
+            {id:'gdiar',nome:'Diário das Práticas',peso:1,tipo_calc:'simples',min5:false}
+          ]
+        },
+        avs:[
+          {titulo:'ED 1 - Processo Saúde-Doença',tipo:'Estudo Dirigido',data:'2026-03-25',nota:2.5,grupo:'ged'},
+          {titulo:'ED 2 - História da Saúde Pública',tipo:'Estudo Dirigido',data:'2026-04-01',nota:2.5,grupo:'ged'},
+          {titulo:'ED 3 - Reforma Sanitária',tipo:'Estudo Dirigido',data:'2026-04-08',nota:2.5,grupo:'ged'},
+          {titulo:'ED 4 - Criação do SUS',tipo:'Estudo Dirigido',data:'2026-04-22',nota:2.5,grupo:'ged'},
+          {titulo:'Avaliação Individual de Prática (estimada p/ média)',tipo:'Prática',data:'2026-06-30',nota:8.8,grupo:'gprat'},
+          {titulo:'Diário das Práticas (estimada p/ média)',tipo:'Trabalho em grupo',data:'2026-06-30',nota:8.8,grupo:'gdiar'}
+        ]
+      },
+      {
+        sem:'2026-1',cod:'EN280',nome:'Exercício da Enfermagem I',cat:'Obrigatória',cred:2,pres:75,cor:'rs',ico:'👩🏻‍⚕️',
+        regras:{
+          icone:'👩🏻‍⚕️',exame_modo:'media2',modo_geral:'soma',
+          grupos:[
+            {id:'gat',nome:'Atividade (0-4)',peso:1,tipo_calc:'soma',min5:false},
+            {id:'gsem',nome:'Seminário (0-6)',peso:1,tipo_calc:'soma',min5:false}
+          ]
+        },
+        avs:[
+          {titulo:'Atividade - História da Enfermagem',tipo:'Estudo Dirigido',data:'2026-04-28',nota:3.7,grupo:'gat'},
+          {titulo:'Seminário - Parte Escrita',tipo:'Trabalho em grupo',data:'2026-06-23',nota:2.8,grupo:'gsem'},
+          {titulo:'Seminário - Apresentação',tipo:'Apresentação',data:'2026-06-30',nota:3.0,grupo:'gsem'}
+        ]
+      },
+      {
+        sem:'2026-1',cod:'BB125',nome:'Biologia Molecular',cat:'Obrigatória',cred:2,pres:75,cor:'vd',ico:'🧬',
+        regras:{
+          icone:'🧬',exame_modo:'media2',
+          grupos:[
+            {id:'g1',nome:'Avaliações (P1, P2, P3, EDs, Seminário)',peso:1,tipo_calc:'simples',min5:false}
+          ]
+        },
+        avs:[
+          {titulo:'P1 - DNA (estimada p/ média)',tipo:'Prova',data:'2026-04-01',nota:8.28,grupo:'g1'},
+          {titulo:'P2 - RNAs e Transcrição e Tradução (estimada p/ média)',tipo:'Prova',data:'2026-05-06',nota:8.27,grupo:'g1'},
+          {titulo:'P3 - Expressão Gênica',tipo:'Prova',data:'2026-07-08',nota:8.4,grupo:'g1'},
+          {titulo:'Estudos Dirigidos (Média 9 EDs - estimada)',tipo:'Estudo Dirigido',data:'2026-07-08',nota:8.28,grupo:'g1'},
+          {titulo:'Seminário (estimada p/ média)',tipo:'Apresentação',data:'2026-07-15',nota:8.27,grupo:'g1'}
+        ]
+      },
+      {
+        sem:'2026-1',cod:'BH125',nome:'Citologia e Histologia',cat:'Obrigatória',cred:4,pres:75,cor:'vd',ico:'🔬',
+        regras:{
+          icone:'🔬',exame_modo:'media2',
+          grupos:[
+            {id:'g1',nome:'Avaliações (P1, P2, P3 e Prática)',peso:1,tipo_calc:'simples',min5:false}
+          ]
+        },
+        avs:[
+          {titulo:'P1 - Citologia',tipo:'Prova',data:'2026-04-08',nota:7.2,grupo:'g1'},
+          {titulo:'P2 - Histologia 1',tipo:'Prova',data:'2026-05-13',nota:5.5,grupo:'g1'},
+          {titulo:'P3 - Histologia 2',tipo:'Prova',data:'2026-07-08',nota:5.9,grupo:'g1'},
+          {titulo:'Avaliação Prática',tipo:'Prática',data:'2026-07-08',nota:7.4,grupo:'g1'}
+        ]
+      },
+      {
+        sem:'2026-1',cod:'BD125',nome:'Embriologia',cat:'Obrigatória',cred:2,pres:75,cor:'vd',ico:'👶🏻',
+        regras:{
+          icone:'👶🏻',exame_modo:'media2',
+          grupos:[
+            {id:'g1',nome:'Média das Provas (P1 e P2)',peso:1,tipo_calc:'simples',min5:false}
+          ]
+        },
+        avs:[
+          {titulo:'P1 (estimada p/ média)',tipo:'Prova',data:'2026-04-16',nota:7.8,grupo:'g1'},
+          {titulo:'P2 (estimada p/ média)',tipo:'Prova',data:'2026-07-02',nota:7.8,grupo:'g1'}
+        ]
+      },
+      {
+        sem:'2026-1',cod:'BF125',nome:'Biofísica',cat:'Obrigatória',cred:2,pres:75,cor:'vd',ico:'⚛︎',
+        regras:{
+          icone:'⚛︎',exame_modo:'media2',
+          grupos:[
+            {id:'g1',nome:'Avaliação Única (P1)',peso:1,tipo_calc:'simples',min5:false}
+          ]
+        },
+        avs:[
+          {titulo:'P1 - Biofísica',tipo:'Prova',data:'2026-06-25',nota:6.3,grupo:'g1'}
+        ]
+      },
+      {
+        sem:'2026-1',cod:'BB292',nome:'Bioquímica',cat:'Obrigatória',cred:4,pres:75,cor:'vd',ico:'🧪',
+        regras:{
+          icone:'🧪',exame_modo:'media2',
+          grupos:[
+            {id:'g1',nome:'Média das Provas (P1 e P2)',peso:1,tipo_calc:'simples',min5:false}
+          ]
+        },
+        avs:[
+          {titulo:'P1',tipo:'Prova',data:'2026-04-17',nota:6.0,grupo:'g1'},
+          {titulo:'P2',tipo:'Prova',data:'2026-06-26',nota:7.8,grupo:'g1'}
+        ]
+      },
+
+      {
+        sem:'2026-2',cod:'BF225',nome:'Fisiologia Humana Básica',cat:'Obrigatória',cred:6,pres:75,cor:'vd',ico:'🩺',
+        regras:{
+          icone:'🩺',exame_modo:'media2',
+          grupos:[
+            {id:'gp',nome:'Provas (P1, P2, P3, P4)',peso:0.8,tipo_calc:'simples',min5:false},
+            {id:'ge',nome:'Atividades e EDs',peso:0.2,tipo_calc:'simples',min5:false}
+          ]
+        },
+        avs:[
+          {titulo:'P1',tipo:'Prova',data:'2026-08-24',nota:7.6,grupo:'gp'},
+          {titulo:'P2',tipo:'Prova',data:'2026-09-21',nota:8.2,grupo:'gp'},
+          {titulo:'P3',tipo:'Prova',data:'2026-10-26',nota:7.2,grupo:'gp'},
+          {titulo:'P4',tipo:'Prova',data:'2026-11-30',nota:7.4,grupo:'gp'},
+          {titulo:'Média Geral de Atividades e EDs (estimada)',tipo:'Estudo Dirigido',data:'2026-11-30',nota:10.0,grupo:'ge'}
+        ]
+      },
+      {
+        sem:'2026-2',cod:'BM225',nome:'Microbiologia e Imunologia',cat:'Obrigatória',cred:4,pres:75,cor:'vd',ico:'🦠',
+        regras:{
+          icone:'🦠',exame_modo:'media2',
+          grupos:[
+            {id:'gi',nome:'Imunologia (P1 e P2)',peso:0.5,tipo_calc:'simples',min5:false},
+            {id:'gm',nome:'Microbiologia (P1, P2 e EDs)',peso:0.5,tipo_calc:'simples',min5:false}
+          ]
+        },
+        avs:[
+          {titulo:'Imunologia - P1',tipo:'Prova',data:'2026-08-26',nota:6.4,grupo:'gi'},
+          {titulo:'Imunologia - P2',tipo:'Prova',data:'2026-09-16',nota:7.8,grupo:'gi'},
+          {titulo:'Microbiologia - P1',tipo:'Prova',data:'2026-10-28',nota:7.8,grupo:'gm'},
+          {titulo:'Microbiologia - P2',tipo:'Prova',data:'2026-11-18',nota:7.2,grupo:'gm'},
+          {titulo:'Microbiologia - Média dos EDs',tipo:'Estudo Dirigido',data:'2026-11-18',nota:9.3,grupo:'gm'}
+        ]
+      },
+      {
+        sem:'2026-2',cod:'BI225',nome:'Parasitologia Humana',cat:'Obrigatória',cred:2,pres:75,cor:'vd',ico:'🪱',
+        regras:{
+          icone:'🪱',exame_modo:'media2',
+          grupos:[
+            {id:'gp',nome:'Provas (P1 e P2)',peso:0.9,tipo_calc:'simples',min5:false},
+            {id:'ga',nome:'Atividades',peso:0.1,tipo_calc:'simples',min5:false}
+          ]
+        },
+        avs:[
+          {titulo:'P1',tipo:'Prova',data:'2026-10-08',nota:7.6,grupo:'gp'},
+          {titulo:'P2',tipo:'Prova',data:'2026-11-26',nota:7.4,grupo:'gp'},
+          {titulo:'Média das Atividades (estimada)',tipo:'Estudo Dirigido',data:'2026-11-26',nota:7.5,grupo:'ga'}
+        ]
+      },
+      {
+        sem:'2026-2',cod:'MD362',nome:'Patologia Geral',cat:'Obrigatória',cred:4,pres:75,cor:'az',ico:'🩻',
+        regras:{
+          icone:'🩻',exame_modo:'media2',
+          grupos:[
+            {id:'g1',nome:'Provas (P1, P2, P3)',peso:1,tipo_calc:'simples',min5:false}
+          ]
+        },
+        avs:[
+          {titulo:'P1',tipo:'Prova',data:'2026-09-11',nota:7.2,grupo:'g1'},
+          {titulo:'P2',tipo:'Prova',data:'2026-10-23',nota:5.6,grupo:'g1'},
+          {titulo:'P3',tipo:'Prova',data:'2026-11-27',nota:6.4,grupo:'g1'}
+        ]
+      },
+      {
+        sem:'2026-2',cod:'EN212',nome:'Saúde Coletiva II',cat:'Obrigatória',cred:5,pres:85,cor:'rs',ico:'🧑‍🧑‍🧒‍🧒',
+        regras:{
+          icone:'🧑‍🧑‍🧒‍🧒',exame_modo:'media2',
+          grupos:[
+            {id:'gp',nome:'Avaliações Práticas (Prática 1 e 2)',peso:0.5,tipo_calc:'simples',min5:false},
+            {id:'gt',nome:'Avaliação Teórica / Seminário',peso:0.5,tipo_calc:'simples',min5:false}
+          ]
+        },
+        avs:[
+          {titulo:'Avaliação Prática 1 (estimada p/ média)',tipo:'Prática',data:'2026-09-29',nota:8.8,grupo:'gp'},
+          {titulo:'Avaliação Prática 2 (estimada p/ média)',tipo:'Prática',data:'2026-11-24',nota:8.8,grupo:'gp'},
+          {titulo:'Seminário - Família e Políticas Públicas',tipo:'Apresentação',data:'2026-12-01',nota:8.8,grupo:'gt'}
+        ]
+      },
+      {
+        sem:'2026-2',cod:'EN230',nome:'Processo de Cuidar em Enfermagem',cat:'Obrigatória',cred:4,pres:75,cor:'rs',ico:'❤️‍🩹',
+        regras:{
+          icone:'❤️‍🩹',exame_modo:'media2',
+          grupos:[
+            {id:'g1',nome:'Avaliações (P1, P2 e Caso Clínico)',peso:1,tipo_calc:'simples',min5:false}
+          ]
+        },
+        avs:[
+          {titulo:'P1 - Teorias e Processo de Enfermagem',tipo:'Prova',data:'2026-09-17',nota:8.4,grupo:'g1'},
+          {titulo:'Estudo de Caso Clínico (SAE)',tipo:'Estudo Dirigido',data:'2026-11-12',nota:8.9,grupo:'g1'},
+          {titulo:'P2 - Diagnósticos NANDA / NIC / NOC',tipo:'Prova',data:'2026-11-26',nota:8.2,grupo:'g1'}
+        ]
+      },
+      {
+        sem:'2026-2',cod:'ME210',nome:'Bioestatística',cat:'Obrigatória',cred:4,pres:75,cor:'az',ico:'📊',
+        regras:{
+          icone:'📊',exame_modo:'media2',
+          grupos:[
+            {id:'g1',nome:'Provas (P1, P2, P3)',peso:1,tipo_calc:'simples',min5:false}
+          ]
+        },
+        avs:[
+          {titulo:'P1',tipo:'Prova',data:'2026-09-09',nota:7.2,grupo:'g1'},
+          {titulo:'P2',tipo:'Prova',data:'2026-10-21',nota:7.8,grupo:'g1'},
+          {titulo:'P3',tipo:'Prova',data:'2026-11-25',nota:7.5,grupo:'g1'}
+        ]
+      },
+      {
+        sem:'2026-2',cod:'EN290',nome:'Metodologia de Pesquisa II',cat:'Obrigatória',cred:2,pres:75,cor:'rs',ico:'📋',
+        regras:{
+          icone:'📋',exame_modo:'media2',
+          grupos:[
+            {id:'g1',nome:'Projeto de Pesquisa e Apresentação',peso:1,tipo_calc:'simples',min5:false}
+          ]
+        },
+        avs:[
+          {titulo:'Projeto de Pesquisa (Escrito)',tipo:'Trabalho em grupo',data:'2026-11-19',nota:9.1,grupo:'g1'},
+          {titulo:'Apresentação do Projeto',tipo:'Apresentação',data:'2026-11-26',nota:9.3,grupo:'g1'}
+        ]
+      },
+      {
+        sem:'2026-2',cod:'QP337',nome:'Química de Produtos Cosméticos',cat:'Eletiva (Bloco 1)',cred:2,pres:75,cor:'rx',ico:'💄',
+        regras:{
+          icone:'💄',apenas_aprovacao:true,exame_modo:'media2',grupos:[]
+        },
+        avs:[]
+      }
+    ];
+
+    for(const h of historico){
+      const existe=D.materias.find(m=>m.semestre_id===h.sem && m.codigo===h.cod);
+      if(existe)continue;
+
+      const insRes=await rpc('fac_exec',{tabela:'fac_materias',acao:'insert',dados:{
+        semestre_id:h.sem,codigo:h.cod,nome:h.nome,categoria:h.cat,
+        creditos:h.cred,horas_extensao:0,presenca_min:h.pres,cor:h.cor,
+        regras_nota:h.regras
+      }});
+
+      let matId=insRes?.id;
+      if(!matId){
+        const after=await rpc('fac_ler',{});
+        const found=(after.materias||[]).find(m=>m.semestre_id===h.sem && m.codigo===h.cod);
+        matId=found?.id;
+      }
+
+      if(matId && h.avs.length){
+        for(const a of h.avs){
+          await rpc('fac_exec',{tabela:'fac_avaliacoes',acao:'insert',dados:{
+            semestre_id:h.sem,materia_id:matId,titulo:a.titulo,tipo:a.tipo,
+            grupo_id:a.grupo,data_entrega:a.data,nota:a.nota,peso:1,concluido:true
+          }});
+        }
+      }
+    }
+
+    await ensureLigecc();
+    D=await rpc('fac_ler',{});
+    D.atividades_extras=D.atividades_extras||[];
+    if(D.semestres.some(s=>s.id==='2027-1'))semId='2027-1';
+    if(btn)btn.style.display='none';
+    renderSubSemestres();
+    render();
+    if(manual)alert('Histórico de 2026.1, 2026.2 e LIGECC importado com sucesso! Confira na aba Semestres.');
+  }catch(err){
+    if(btn){btn.disabled=false;btn.textContent='Importar 2026.1 / .2';}
+    er(err);
+  }
+}
+
+function openSyncModal(){
+  if(document.body.classList.contains('vp-mobile'))toggleSide(false);
+  const ov=document.createElement('div');ov.className='ov';ov.onclick=e=>{if(e.target===ov)ov.remove()};
+  ov.innerHTML=`
+    <div class="sh">
+      <div class="sp"><div><small class="cap">Sincronização Inteligente</small><h2 style="margin:2px 0 0">Google Classroom (.ics)</h2></div><button class="sh-close" onclick="this.closest('.ov').remove()">Fechar</button></div>
+      <div class="pastel-card az" style="margin:14px 0"><b>Como funciona:</b><small style="color:var(--tx);margin-top:4px;line-height:1.5">1. No Google Agenda (web), abra as configurações da agenda do Classroom e baixe/exporte o arquivo <b>.ics</b>.<br>2. Selecione o arquivo abaixo. O sistema identifica automaticamente a matéria e evita duplicatas!</small></div>
+      <label class="fs-save" style="display:block;text-align:center;cursor:pointer">📂 Selecionar arquivo .ics do Classroom<input id="icsFile" type="file" accept=".ics,text/calendar" style="display:none"></label>
+      <div id="icsRes" style="margin-top:12px"></div>
+    </div>`;
+  document.body.append(ov);
+  ov.querySelector('#icsFile').onchange=async e=>{
+    const file=e.target.files[0];if(!file)return;
+    const text=await file.text(),events=[],blocks=text.split('BEGIN:VEVENT');blocks.shift();
+    for(const b of blocks){
+      const sum=(b.match(/SUMMARY(?:;[^:]*)?:([^\r\n]+)/)||[])[1]?.trim()||'';
+      const dtRaw=(b.match(/DTSTART(?:;[^:]*)?:(\d{8})/)||[])[1];
+      if(!sum || !dtRaw)continue;
+      events.push({titulo:sum.replace(/\\,/g,','),data:dtRaw.slice(0,4)+'-'+dtRaw.slice(4,6)+'-'+dtRaw.slice(6,8)});
+    }
+    const mats=D.materias.filter(m=>m.semestre_id===semId),existentes=D.avaliacoes.filter(a=>a.semestre_id===semId);
+    let novos=0,ign=0;
+    for(const ev of events){
+      if(existentes.some(a=>a.titulo.toLowerCase()===ev.titulo.toLowerCase() && a.data_entrega===ev.data)){ign++;continue;}
+      const matchMat=mats.find(m=>ev.titulo.toLowerCase().includes(m.nome.toLowerCase())||(m.codigo&&ev.titulo.toLowerCase().includes(m.codigo.toLowerCase())))||mats[0];
+      if(!matchMat)continue;
+      const tipo=/prova|avalia|p1|p2/i.test(ev.titulo)?'Prova':/ed|estudo/i.test(ev.titulo)?'Estudo Dirigido':/pr[aá]tica/i.test(ev.titulo)?'Prática':'Trabalho em grupo';
+      await rpc('fac_exec',{tabela:'fac_avaliacoes',acao:'insert',dados:{semestre_id:semId,materia_id:matchMat.id,titulo:ev.titulo,tipo,data_entrega:ev.data,concluido:ev.data<today(),peso:1}});
+      novos++;
+    }
+    await load();
+    ov.querySelector('#icsRes').innerHTML=`<div class="pastel-card vd"><b>✓ Sincronização concluída!</b><small style="color:var(--tx)">${novos} nova(s) atividade(s) importada(s) · ${ign} já existente(s).</small></div>`;
+  };
+}
+
+function openWidgetPreview(){
+  if(document.body.classList.contains('vp-mobile'))toggleSide(false);
+  const wUrl=location.href.split('?')[0]+'?widget=1';
+  const ov=document.createElement('div');ov.className='ov';ov.onclick=e=>{if(e.target===ov)ov.remove()};
+  ov.innerHTML=`
+    <div class="sh">
+      <div class="sp"><div><small class="cap">iOS & Android / Samsung</small><h2 style="margin:2px 0 0">Ícone na Tela Inicial & Widgets</h2></div><button class="sh-close" onclick="this.closest('.ov').remove()">Fechar</button></div>
+      <div class="pastel-card rx" style="margin:14px 0">
+        <b>📲 Como colocar como App (com ícone de estetoscópio):</b>
+        <small style="color:var(--tx);margin-top:6px;line-height:1.5">
+          • <b>iPhone / iPad (Safari):</b> toque em <b>Compartilhar</b> (quadrado com seta) → <b>Adicionar à Tela de Início</b>.<br>
+          • <b>Tablet Samsung / Android (Chrome):</b> toque nos <b>3 pontinhos (⋮)</b> → <b>Adicionar à tela inicial</b> ou <b>Instalar aplicativo</b>.
+        </small>
+      </div>
+      <div class="pastel-card am" style="margin:14px 0">
+        <b>🔗 Link Modo Widget Compacto (sem menus):</b>
+        <input readonly value="${wUrl}" onclick="this.select();navigator.clipboard?.writeText(this.value)" style="width:100%;margin-top:8px;padding:9px;border-radius:10px;border:1px solid var(--bd);font:600 11px monospace">
+      </div>
+    </div>`;
+  document.body.append(ov);
+}
+
+function setup(){
+  if(document.body.classList.contains('vp-mobile'))toggleSide(false);
+  const c=JSON.parse(localStorage.c||'{}'),ov=document.createElement('div');ov.className='ov';
+  ov.innerHTML=`<div class="sh"><div class="sp"><h2>Conexão Supabase</h2>${c.u?'<button class="sh-close" onclick="this.closest(\'.ov\').remove()">Fechar</button>':''}</div><div class="mini-box" style="margin-top:12px"><div class="fs-row"><span class="fs-lbl">Project URL</span><input id="su" class="fs-inp" value="${c.u||''}"></div><div class="fs-row"><span class="fs-lbl">Anon Key</span><input id="sk" class="fs-inp" value="${c.k||''}"></div><div class="fs-row"><span class="fs-lbl">Chave Secreta</span><input id="ss" class="fs-inp" type="password" value="${c.s||''}"></div></div><button class="fs-save" style="width:100%;margin-top:10px" id="sb">Conectar</button></div>`;
+  document.body.append(ov);
+  ov.querySelector('#sb').onclick=async()=>{localStorage.c=JSON.stringify({u:ov.querySelector('#su').value.trim().replace(/\/$/,''),k:ov.querySelector('#sk').value.trim(),s:ov.querySelector('#ss').value.trim()});try{await load();ov.remove();}catch(e){er(e);}};
+}
+
+initRadial();applyViewport();fetchClima();
+if(localStorage.c)load().catch(()=>{localStorage.removeItem('c');setup();});else setup();
+</script>
+</body>
+</html>
